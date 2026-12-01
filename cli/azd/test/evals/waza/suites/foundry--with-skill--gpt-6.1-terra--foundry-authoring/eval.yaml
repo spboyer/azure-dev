@@ -1,18 +1,17 @@
 schemaVersion: "2.0"
-name: foundry-skill-impact--without-skill--gpt-5.6-terra--foundry-authoring
+name: foundry-skill-impact--with-skill--gpt-6.1-terra--foundry-authoring
 scenario: azure-dev-vally-migration
 description: Can an agent correctly edit Foundry service entries in azure.yaml -- migrating a legacy agent definition, and adding a second agent across several turns?
 config:
   executor: copilot-sdk
-  model: gpt-5.6-terra
+  model: gpt-6.1-terra
   judge_model: gpt-5.6-luna
   trials_per_task: 2
   timeout_seconds: 480
   parallel: false
   inject_skill_body: false
-  skill_directories: []
-  disabled_skills:
-    - "*"
+  skill_directories:
+    - ..\..\..\skills\.external\microsoft-foundry
 metrics:
   - name: task_completion
     weight: 1

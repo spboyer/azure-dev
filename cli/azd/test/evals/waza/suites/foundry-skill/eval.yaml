@@ -4,7 +4,7 @@ scenario: azure-dev-vally-migration
 description: Does the official microsoft-foundry skill route to the right sub-skill, and does the agent tag azd commands the way the skill requires?
 config:
   executor: copilot-sdk
-  model: gpt-5.6-terra
+  model: gpt-6.1-terra
   judge_model: gpt-5.6-luna
   trials_per_task: 2
   timeout_seconds: 300

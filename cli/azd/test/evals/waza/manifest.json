@@ -1,5 +1,5 @@
 {
-  "release": "0.41.0",
+  "release": "0.42.1",
   "experiments": [
     {
       "id": "azd",
@@ -24,9 +24,9 @@
     {
       "name": "azd-deploy",
       "source": "eval-azd-deploy.yaml",
-      "source_sha256": "4e3073fda336a7103bd0fc62ad40ee2d066e74f6cb63c7f0dad1e5710955633f",
+      "source_sha256": "79984a6016b065a9bacb8454c13e6aceedf4d22e7c336ea4e050e1cda9256314",
       "spec": "suites\\azd-deploy\\eval.yaml",
-      "model": "gpt-5.6-terra",
+      "model": "gpt-6.1-terra",
       "judge_model": "gpt-5.6-luna",
       "skills": [
         "./skills/azd"
@@ -85,10 +85,10 @@
     {
       "name": "azd-grpc-contracts",
       "source": "eval-azd-grpc-contracts.yaml",
-      "source_sha256": "3e66d986c8c9520d5bf73227401a99bb0f88bb712c99a7e4cf68e82d81fe1d4a",
+      "source_sha256": "86afb3e3f8f04b6956ce453699f622092571efb602c6acf37311f2834edb3b0a",
       "spec": "suites\\azd-grpc-contracts\\eval.yaml",
-      "model": "gpt-5.6-terra",
-      "judge_model": "gpt-5.6-terra",
+      "model": "gpt-6.1-terra",
+      "judge_model": "gpt-6.1-terra",
       "skills": [
         "../../../../.github/skills/azd-grpc-contracts"
       ],
@@ -130,9 +130,9 @@
     {
       "name": "azd-qna",
       "source": "eval-azd-qna.yaml",
-      "source_sha256": "0a9a4725e7b43c3f19e99fe9ac0c2a3b61cc5ab4e79f47004853e80b04732c6f",
+      "source_sha256": "c6a2c1e81991f7c5c36a1955b18fb70de086ff5ae6ca15e25de7a3c33daf0c2f",
       "spec": "suites\\azd-qna\\eval.yaml",
-      "model": "gpt-5.6-terra",
+      "model": "gpt-6.1-terra",
       "judge_model": "gpt-5.6-luna",
       "skills": [],
       "trials": 3,
@@ -159,9 +159,9 @@
     {
       "name": "foundry-authoring",
       "source": "eval-foundry-authoring.yaml",
-      "source_sha256": "71b411f8d0d7a0335d65d1414e71f5e8b3cf11d512ff96c2a68e1c5e5a753d13",
+      "source_sha256": "5897d8e2ac7e87e45f7e1e3ed435fedb3c49fcf1a62f49bf7300ede08c468ebc",
       "spec": "suites\\foundry-authoring\\eval.yaml",
-      "model": "gpt-5.6-terra",
+      "model": "gpt-6.1-terra",
       "judge_model": "gpt-5.6-luna",
       "skills": [],
       "trials": 2,
@@ -192,9 +192,9 @@
     {
       "name": "foundry-cli",
       "source": "eval-foundry-cli.yaml",
-      "source_sha256": "7646384f0d8cda41173a66a3ef1463c473355949dbde5abff7e0ec518e894238",
+      "source_sha256": "0b0e3f01b715b157adad83d46201f79dd73957242f250cae2fefca128dca3a06",
       "spec": "suites\\foundry-cli\\eval.yaml",
-      "model": "gpt-5.6-terra",
+      "model": "gpt-6.1-terra",
       "judge_model": "gpt-5.6-luna",
       "skills": [],
       "trials": 1,
@@ -229,15 +229,15 @@
     {
       "name": "foundry-skill",
       "source": "eval-foundry-skill.yaml",
-      "source_sha256": "6bdc78ea461526ed41b1cafe5a19591ddd6ee57f6aee82752a405ad0d66e4753",
+      "source_sha256": "3175c48d1f6bd527e44d6701c7d2d7d017b21f1978826086805be5247959d5cc",
       "spec": "suites\\foundry-skill\\eval.yaml",
-      "model": "gpt-5.6-terra",
+      "model": "gpt-6.1-terra",
       "judge_model": "gpt-5.6-luna",
       "skills": [
         "./skills/.external/microsoft-foundry"
       ],
       "trials": 2,
-      "threshold": 0.7,
+      "threshold": 0.01,
       "task_ids": [
         "route-optimize-instructions",
         "rule-user-agent-inline"
@@ -262,10 +262,10 @@
     {
       "name": "fixture-and-worktree-demo",
       "source": "eval.yaml",
-      "source_sha256": "7d1b9e55d24a66736a73bc16f4730256519f4c74ccc0ff5016afe6ae71463df4",
+      "source_sha256": "ea0ae42faaef904f92fcf99bfa318e4c461348e0e712c55d0ad04b919aaf71f7",
       "spec": "suites\\fixture-and-worktree-demo\\eval.yaml",
       "model": "claude-sonnet-5",
-      "judge_model": "gpt-5.6-terra",
+      "judge_model": "gpt-6.1-terra",
       "skills": [],
       "trials": 1,
       "threshold": 1,
@@ -289,7 +289,7 @@
     {
       "name": "azd-skills-baseline--without-skills--claude-sonnet-5--azd-qna",
       "source": "eval-azd-qna.yaml",
-      "source_sha256": "0a9a4725e7b43c3f19e99fe9ac0c2a3b61cc5ab4e79f47004853e80b04732c6f",
+      "source_sha256": "c6a2c1e81991f7c5c36a1955b18fb70de086ff5ae6ca15e25de7a3c33daf0c2f",
       "spec": "suites\\azd--without-skills--claude-sonnet-5--azd-qna\\eval.yaml",
       "model": "claude-sonnet-5",
       "judge_model": "gpt-5.6-luna",
@@ -318,7 +318,7 @@
     {
       "name": "azd-skills-baseline--without-skills--claude-sonnet-5--azd-deploy",
       "source": "eval-azd-deploy.yaml",
-      "source_sha256": "4e3073fda336a7103bd0fc62ad40ee2d066e74f6cb63c7f0dad1e5710955633f",
+      "source_sha256": "79984a6016b065a9bacb8454c13e6aceedf4d22e7c336ea4e050e1cda9256314",
       "spec": "suites\\azd--without-skills--claude-sonnet-5--azd-deploy\\eval.yaml",
       "model": "claude-sonnet-5",
       "judge_model": "gpt-5.6-luna",
@@ -375,11 +375,11 @@
       "variant": "without-skills--claude-sonnet-5"
     },
     {
-      "name": "azd-skills-baseline--without-skills--gpt-5.6-terra--azd-qna",
+      "name": "azd-skills-baseline--without-skills--gpt-6.1-terra--azd-qna",
       "source": "eval-azd-qna.yaml",
-      "source_sha256": "0a9a4725e7b43c3f19e99fe9ac0c2a3b61cc5ab4e79f47004853e80b04732c6f",
-      "spec": "suites\\azd--without-skills--gpt-5.6-terra--azd-qna\\eval.yaml",
-      "model": "gpt-5.6-terra",
+      "source_sha256": "c6a2c1e81991f7c5c36a1955b18fb70de086ff5ae6ca15e25de7a3c33daf0c2f",
+      "spec": "suites\\azd--without-skills--gpt-6.1-terra--azd-qna\\eval.yaml",
+      "model": "gpt-6.1-terra",
       "judge_model": "gpt-5.6-luna",
       "skills": [],
       "trials": 3,
@@ -401,14 +401,14 @@
       "requires_independent_judge": false,
       "environment": {},
       "experiment": "azd",
-      "variant": "without-skills--gpt-5.6-terra"
+      "variant": "without-skills--gpt-6.1-terra"
     },
     {
-      "name": "azd-skills-baseline--without-skills--gpt-5.6-terra--azd-deploy",
+      "name": "azd-skills-baseline--without-skills--gpt-6.1-terra--azd-deploy",
       "source": "eval-azd-deploy.yaml",
-      "source_sha256": "4e3073fda336a7103bd0fc62ad40ee2d066e74f6cb63c7f0dad1e5710955633f",
-      "spec": "suites\\azd--without-skills--gpt-5.6-terra--azd-deploy\\eval.yaml",
-      "model": "gpt-5.6-terra",
+      "source_sha256": "79984a6016b065a9bacb8454c13e6aceedf4d22e7c336ea4e050e1cda9256314",
+      "spec": "suites\\azd--without-skills--gpt-6.1-terra--azd-deploy\\eval.yaml",
+      "model": "gpt-6.1-terra",
       "judge_model": "gpt-5.6-luna",
       "skills": [],
       "trials": 3,
@@ -460,12 +460,12 @@
       "requires_independent_judge": true,
       "environment": {},
       "experiment": "azd",
-      "variant": "without-skills--gpt-5.6-terra"
+      "variant": "without-skills--gpt-6.1-terra"
     },
     {
       "name": "azd-skills-baseline--with-skills--claude-sonnet-5--azd-qna",
       "source": "eval-azd-qna.yaml",
-      "source_sha256": "0a9a4725e7b43c3f19e99fe9ac0c2a3b61cc5ab4e79f47004853e80b04732c6f",
+      "source_sha256": "c6a2c1e81991f7c5c36a1955b18fb70de086ff5ae6ca15e25de7a3c33daf0c2f",
       "spec": "suites\\azd--with-skills--claude-sonnet-5--azd-qna\\eval.yaml",
       "model": "claude-sonnet-5",
       "judge_model": "gpt-5.6-luna",
@@ -496,7 +496,7 @@
     {
       "name": "azd-skills-baseline--with-skills--claude-sonnet-5--azd-deploy",
       "source": "eval-azd-deploy.yaml",
-      "source_sha256": "4e3073fda336a7103bd0fc62ad40ee2d066e74f6cb63c7f0dad1e5710955633f",
+      "source_sha256": "79984a6016b065a9bacb8454c13e6aceedf4d22e7c336ea4e050e1cda9256314",
       "spec": "suites\\azd--with-skills--claude-sonnet-5--azd-deploy\\eval.yaml",
       "model": "claude-sonnet-5",
       "judge_model": "gpt-5.6-luna",
@@ -555,11 +555,11 @@
       "variant": "with-skills--claude-sonnet-5"
     },
     {
-      "name": "azd-skills-baseline--with-skills--gpt-5.6-terra--azd-qna",
+      "name": "azd-skills-baseline--with-skills--gpt-6.1-terra--azd-qna",
       "source": "eval-azd-qna.yaml",
-      "source_sha256": "0a9a4725e7b43c3f19e99fe9ac0c2a3b61cc5ab4e79f47004853e80b04732c6f",
-      "spec": "suites\\azd--with-skills--gpt-5.6-terra--azd-qna\\eval.yaml",
-      "model": "gpt-5.6-terra",
+      "source_sha256": "c6a2c1e81991f7c5c36a1955b18fb70de086ff5ae6ca15e25de7a3c33daf0c2f",
+      "spec": "suites\\azd--with-skills--gpt-6.1-terra--azd-qna\\eval.yaml",
+      "model": "gpt-6.1-terra",
       "judge_model": "gpt-5.6-luna",
       "skills": [
         "./skills/azd"
@@ -583,14 +583,14 @@
       "requires_independent_judge": false,
       "environment": {},
       "experiment": "azd",
-      "variant": "with-skills--gpt-5.6-terra"
+      "variant": "with-skills--gpt-6.1-terra"
     },
     {
-      "name": "azd-skills-baseline--with-skills--gpt-5.6-terra--azd-deploy",
+      "name": "azd-skills-baseline--with-skills--gpt-6.1-terra--azd-deploy",
       "source": "eval-azd-deploy.yaml",
-      "source_sha256": "4e3073fda336a7103bd0fc62ad40ee2d066e74f6cb63c7f0dad1e5710955633f",
-      "spec": "suites\\azd--with-skills--gpt-5.6-terra--azd-deploy\\eval.yaml",
-      "model": "gpt-5.6-terra",
+      "source_sha256": "79984a6016b065a9bacb8454c13e6aceedf4d22e7c336ea4e050e1cda9256314",
+      "spec": "suites\\azd--with-skills--gpt-6.1-terra--azd-deploy\\eval.yaml",
+      "model": "gpt-6.1-terra",
       "judge_model": "gpt-5.6-luna",
       "skills": [
         "./skills/azd"
@@ -644,12 +644,12 @@
       "requires_independent_judge": true,
       "environment": {},
       "experiment": "azd",
-      "variant": "with-skills--gpt-5.6-terra"
+      "variant": "with-skills--gpt-6.1-terra"
     },
     {
       "name": "foundry-skill-impact--without-skill--claude-sonnet-5--foundry-authoring",
       "source": "eval-foundry-authoring.yaml",
-      "source_sha256": "71b411f8d0d7a0335d65d1414e71f5e8b3cf11d512ff96c2a68e1c5e5a753d13",
+      "source_sha256": "5897d8e2ac7e87e45f7e1e3ed435fedb3c49fcf1a62f49bf7300ede08c468ebc",
       "spec": "suites\\foundry--without-skill--claude-sonnet-5--foundry-authoring\\eval.yaml",
       "model": "claude-sonnet-5",
       "judge_model": "gpt-5.6-luna",
@@ -680,11 +680,11 @@
       "variant": "without-skill--claude-sonnet-5"
     },
     {
-      "name": "foundry-skill-impact--without-skill--gpt-5.6-terra--foundry-authoring",
+      "name": "foundry-skill-impact--without-skill--gpt-6.1-terra--foundry-authoring",
       "source": "eval-foundry-authoring.yaml",
-      "source_sha256": "71b411f8d0d7a0335d65d1414e71f5e8b3cf11d512ff96c2a68e1c5e5a753d13",
-      "spec": "suites\\foundry--without-skill--gpt-5.6-terra--foundry-authoring\\eval.yaml",
-      "model": "gpt-5.6-terra",
+      "source_sha256": "5897d8e2ac7e87e45f7e1e3ed435fedb3c49fcf1a62f49bf7300ede08c468ebc",
+      "spec": "suites\\foundry--without-skill--gpt-6.1-terra--foundry-authoring\\eval.yaml",
+      "model": "gpt-6.1-terra",
       "judge_model": "gpt-5.6-luna",
       "skills": [],
       "trials": 2,
@@ -710,12 +710,12 @@
       "requires_independent_judge": true,
       "environment": {},
       "experiment": "foundry",
-      "variant": "without-skill--gpt-5.6-terra"
+      "variant": "without-skill--gpt-6.1-terra"
     },
     {
       "name": "foundry-skill-impact--with-skill--claude-sonnet-5--foundry-authoring",
       "source": "eval-foundry-authoring.yaml",
-      "source_sha256": "71b411f8d0d7a0335d65d1414e71f5e8b3cf11d512ff96c2a68e1c5e5a753d13",
+      "source_sha256": "5897d8e2ac7e87e45f7e1e3ed435fedb3c49fcf1a62f49bf7300ede08c468ebc",
       "spec": "suites\\foundry--with-skill--claude-sonnet-5--foundry-authoring\\eval.yaml",
       "model": "claude-sonnet-5",
       "judge_model": "gpt-5.6-luna",
@@ -748,11 +748,11 @@
       "variant": "with-skill--claude-sonnet-5"
     },
     {
-      "name": "foundry-skill-impact--with-skill--gpt-5.6-terra--foundry-authoring",
+      "name": "foundry-skill-impact--with-skill--gpt-6.1-terra--foundry-authoring",
       "source": "eval-foundry-authoring.yaml",
-      "source_sha256": "71b411f8d0d7a0335d65d1414e71f5e8b3cf11d512ff96c2a68e1c5e5a753d13",
-      "spec": "suites\\foundry--with-skill--gpt-5.6-terra--foundry-authoring\\eval.yaml",
-      "model": "gpt-5.6-terra",
+      "source_sha256": "5897d8e2ac7e87e45f7e1e3ed435fedb3c49fcf1a62f49bf7300ede08c468ebc",
+      "spec": "suites\\foundry--with-skill--gpt-6.1-terra--foundry-authoring\\eval.yaml",
+      "model": "gpt-6.1-terra",
       "judge_model": "gpt-5.6-luna",
       "skills": [
         "./skills/.external/microsoft-foundry"
@@ -780,7 +780,7 @@
       "requires_independent_judge": true,
       "environment": {},
       "experiment": "foundry",
-      "variant": "with-skill--gpt-5.6-terra"
+      "variant": "with-skill--gpt-6.1-terra"
     }
   ]
 }

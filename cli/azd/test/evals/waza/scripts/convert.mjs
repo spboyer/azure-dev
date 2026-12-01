@@ -256,7 +256,8 @@ export function convertAll() {
             }
         }
     }
-    const manifest = { release: "0.41.0", experiments, suites };
+    const { version: release } = JSON.parse(readFileSync(join(root, "release.json"), "utf8"));
+    const manifest = { release, experiments, suites };
     writeIfChanged(join(root, "manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`);
     return manifest;
 }

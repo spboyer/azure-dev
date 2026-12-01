@@ -4,7 +4,7 @@ scenario: azure-dev-vally-migration
 description: These are some simple 'ask copilot about azd' questions or errors, but don't involve using real azd projects, MCPs, or the CLI. Gives us a general idea of what the state of the models are with regards to built-in azd knowledge.
 config:
   executor: copilot-sdk
-  model: gpt-5.6-terra
+  model: gpt-6.1-terra
   judge_model: gpt-5.6-luna
   trials_per_task: 3
   timeout_seconds: 300

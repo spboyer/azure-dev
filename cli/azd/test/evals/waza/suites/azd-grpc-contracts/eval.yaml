@@ -4,8 +4,8 @@ scenario: azure-dev-vally-migration
 description: Can an agent inspect the stable and preview extension contracts, plan safe v1beta additions, and graduate compatible functionality into v1?
 config:
   executor: copilot-sdk
-  model: gpt-5.6-terra
-  judge_model: gpt-5.6-terra
+  model: gpt-6.1-terra
+  judge_model: gpt-6.1-terra
   trials_per_task: 2
   timeout_seconds: 480
   parallel: false

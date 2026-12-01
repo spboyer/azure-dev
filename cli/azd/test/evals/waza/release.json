@@ -1,10 +1,10 @@
 {
   "repository": "microsoft/waza",
-  "version": "0.41.0",
-  "tag": "v0.41.0",
-  "sourceCommit": "d537bf00d4d442a1935ceba2fbc664b9ccb497b2",
+  "version": "0.42.1",
+  "tag": "v0.42.1",
+  "sourceCommit": "9375fbd6e56d723da9a23adc1a67a20a99ba06b0",
   "windowsAmd64": {
     "asset": "waza-windows-amd64.exe",
-    "sha256": "1c4e61f53e2db782f403f1ef566ab4f112282c71ddc3640d3ffe8cba503d02f4"
+    "sha256": "16ee5b75ef103d7d1d03ad713bf75d165b04ebbbe435139510d35d76f22bdaf2"
   }
 }
