@@ -1,96 +1,222 @@
 {
-  "date": "2026-11-16",
-  "waza_release": "v0.41.0",
-  "azure_dev_source": "bb7f49a33ca8814612da888b3af3b928d470a091",
+  "date": "2026-12-01",
+  "waza_release": "v0.42.1",
+  "baseline_release": "v0.41.0",
+  "azure_dev_source": "8feb205303d4d5ffe9c85f6203fa90ab24e620c5",
   "platform": "Windows amd64",
-  "publication": "Sanitized reports published with explicit approval; raw evaluation evidence remains local.",
+  "publication": "Sanitized reports published by the dogfood automation; raw evaluation evidence remains local.",
   "published_reports": [
-    "https://github.com/microsoft/waza/issues/1057",
-    "https://github.com/microsoft/waza/issues/1056",
-    "https://github.com/microsoft/waza/issues/898#issuecomment-6927624174"
+    "https://github.com/microsoft/waza/issues/1167",
+    "https://github.com/microsoft/waza/issues/1168",
+    "https://github.com/microsoft/waza/issues/1115#issuecomment-7321779665",
+    "https://github.com/microsoft/waza/issues/1116#issuecomment-7321781863"
   ],
   "primary_run": {
-    "directory": "results/dogfood-authenticated-2026-11-16",
-    "configurations": 19,
-    "task_trials": 68,
-    "trials_per_task": 1,
-    "native_passed": 34,
-    "native_assertion_failures": 13,
-    "native_infrastructure_errors": 21,
-    "infrastructure_categories": {
-      "frozen_evidence": 17,
-      "workspace_capture": 4
+    "scope": "Seven core suites, one trial per task, isolated actor COPILOT_HOME; experiment matrices not run.",
+    "directories": {
+      "v0.42.1": "results/iso-v0.42.1",
+      "v0.41.0": "results/iso-v0.41.0 (baseline worktree)"
     },
     "explicit_model_alias": {
-      "gpt-5.6-terra": "gpt-6.1-terra"
+      "gpt-5.6-terra": "gpt-6.1-terra (baseline definitions only)"
     },
-    "original_definition_trials": 183,
-    "original_trial_counts_executed": false,
-    "interpretation": "A complete one-trial dogfood of every suite and matrix cell, not a statistically reliable model/skill comparison."
+    "wall_clock_minutes": {
+      "v0.42.1": 11.7,
+      "v0.41.0": 11.7
+    },
+    "suites": {
+      "v0.42.1": {
+        "azd-deploy": {
+          "passed": 5,
+          "tasks": 8,
+          "errors": 2,
+          "duration": "1m16s",
+          "ai_credits": 10.24,
+          "input_tokens": 342205,
+          "output_tokens": 3341
+        },
+        "azd-grpc-contracts": {
+          "passed": 0,
+          "tasks": 3,
+          "errors": 3,
+          "duration": "3m25s",
+          "ai_credits": 19.06,
+          "input_tokens": 555641,
+          "output_tokens": 5635
+        },
+        "azd-qna": {
+          "passed": 2,
+          "tasks": 2,
+          "errors": 0,
+          "duration": "20s",
+          "ai_credits": 4.36,
+          "input_tokens": 119510,
+          "output_tokens": 948
+        },
+        "foundry-authoring": {
+          "passed": 0,
+          "tasks": 2,
+          "errors": 1,
+          "duration": "1m43s",
+          "ai_credits": 6.45,
+          "input_tokens": 346229,
+          "output_tokens": 3075
+        },
+        "foundry-cli": {
+          "passed": 0,
+          "tasks": 2,
+          "errors": 2,
+          "duration": "42s",
+          "ai_credits": 4.1,
+          "input_tokens": 139390,
+          "output_tokens": 1563
+        },
+        "foundry-skill": {
+          "passed": 0,
+          "tasks": 2,
+          "errors": 1,
+          "duration": "1m03s",
+          "ai_credits": 10.74,
+          "input_tokens": 520447,
+          "output_tokens": 2416
+        },
+        "fixture-and-worktree-demo": {
+          "passed": 0,
+          "tasks": 1,
+          "errors": 1,
+          "duration": "2m08s",
+          "ai_credits": 7.7,
+          "input_tokens": 93159,
+          "output_tokens": 416
+        }
+      },
+      "v0.41.0": {
+        "azd-deploy": {
+          "passed": 6,
+          "tasks": 8,
+          "errors": 2,
+          "duration": "1m36s",
+          "ai_credits": 20.18,
+          "input_tokens": 397932,
+          "output_tokens": 3920
+        },
+        "azd-grpc-contracts": {
+          "passed": 0,
+          "tasks": 3,
+          "errors": 3,
+          "duration": "3m21s",
+          "ai_credits": 21.63,
+          "input_tokens": 476170,
+          "output_tokens": 6081
+        },
+        "azd-qna": {
+          "passed": 1,
+          "tasks": 2,
+          "errors": 0,
+          "duration": "22s",
+          "ai_credits": 6.29,
+          "input_tokens": 125540,
+          "output_tokens": 962
+        },
+        "foundry-authoring": {
+          "passed": 0,
+          "tasks": 2,
+          "errors": 2,
+          "duration": "1m25s",
+          "ai_credits": 7.67,
+          "input_tokens": 283171,
+          "output_tokens": 2643
+        },
+        "foundry-cli": {
+          "passed": 0,
+          "tasks": 2,
+          "errors": 2,
+          "duration": "46s",
+          "ai_credits": 6.05,
+          "input_tokens": 151684,
+          "output_tokens": 1545
+        },
+        "foundry-skill": {
+          "passed": 0,
+          "tasks": 2,
+          "errors": 1,
+          "duration": "59s",
+          "ai_credits": 12.15,
+          "input_tokens": 477412,
+          "output_tokens": 2711
+        },
+        "fixture-and-worktree-demo": {
+          "passed": 0,
+          "tasks": 1,
+          "errors": 1,
+          "duration": "2m13s",
+          "ai_credits": 8.41,
+          "input_tokens": 117890,
+          "output_tokens": 539
+        }
+      }
+    },
+    "interpretation": "One trial per task: totals are 7/20 passed on both versions; differences in individual verdicts are within single-trial noise. v0.42.1 used 62.65 AI credits versus 82.38 for v0.41.0 (-24%) with 2,116,581 versus 2,029,799 input tokens (+4%); wall clock was equal."
+  },
+  "actor_isolation": {
+    "observation": "With the default personal Copilot home, azd-deploy on v0.42.1 passed 0/8 (8 errors, 693,895 tokens, 24.76 credits, about 6 minutes); with an empty home it passed 4/8 (385,351 tokens, 12.69 credits, about 1.5 minutes).",
+    "change": "scripts/run.mjs now gives each run an empty COPILOT_HOME unless --inherit-copilot-home is passed.",
+    "existing_issue": "https://github.com/microsoft/waza/issues/1116"
   },
   "findings": [
     {
-      "id": "WAZA-DOGFOOD-001",
+      "id": "WAZA-DOGFOOD-004",
       "severity": "high",
       "classification": "confirmed-product-false-positive",
-      "existing_issue": "https://github.com/microsoft/waza/issues/898",
-      "confirmation_comment": "https://github.com/microsoft/waza/issues/898#issuecomment-6927624174",
-      "title": "Independent prompt judging rejects public Git commit SHAs as Azure OpenAI credentials",
-      "observed_in": ["azd-deploy/deploy-node-api", "azd-deploy/lifecycle-full", "azd-deploy/lifecycle-teardown"],
-      "actual": "A successful actor execution becomes an infrastructure error before independent judging: judge evidence: required capture is incomplete or redacted.",
-      "cause": "The default azure_openai_key detector matches any word-bounded 32-64 hexadecimal characters. Public Microsoft Learn gitcommit and git_commit_id metadata in web_fetch results matches it. Required tool evidence is discarded as redacted_required and Verify rejects the bundle.",
-      "not_the_cause": ["missing judge authentication after GH_TOKEN was supplied", "zero tool calls", "Azure resource creation", "Windows selected-file capture"],
-      "source": [
-        "microsoft/waza@v0.41.0:internal/snapshot/redaction.go",
-        "microsoft/waza@v0.41.0:internal/judgeevidence/evidence.go",
-        "microsoft/waza@v0.41.0:internal/graders/evidence_prompt_grader.go"
+      "published_issue": "https://github.com/microsoft/waza/issues/1167",
+      "title": "CLI version output with a build commit hash blocks independent judging",
+      "observed_in": [
+        "foundry-authoring/migrate-legacy-agent-definition",
+        "foundry-cli/discover-command-surface",
+        "foundry-cli/diagnose-broken-project"
       ],
-      "minimal_repro": "Run repros/public-commit-sha/eval.yaml with the pinned release. The fixture contains an explicitly synthetic public commit ID, not a secret. Executed locally: actor replied exactly Documentation inspected; exit 2, azure_openai_key match_count 2, tool_events redacted_required, no independent judgment.",
-      "evidence": [
-        "results/dogfood-authenticated-2026-11-16/dashboard/azd-deploy.json",
-        "results/public-sha-repro/results.json",
-        "results/public-sha-repro/run.log"
-      ],
-      "expected": "Public source-control identifiers in documentation should not be classified as credentials; actual credential protection must remain fail-closed."
+      "actual": "azd version prints (commit <40 hex>); the default azure_openai_key detector withholds required tool evidence as redacted_required and no judge verdict is produced.",
+      "minimal_repro": "A shell command printing a synthetic version banner with a 40-hex commit exits 2 on v0.42.1; declaring the exact value in evidence_context.non_secret_literals makes it pass, but the value is not known before the run.",
+      "expected": "Public build identifiers in shell output should be judgeable through a reviewed evaluator-controlled mechanism, or fail before actor execution."
     },
     {
-      "id": "WAZA-DOGFOOD-002",
+      "id": "WAZA-DOGFOOD-005",
       "severity": "high",
       "classification": "confirmed-repository-evaluation-blocker",
-      "related_closed_issue": "https://github.com/microsoft/waza/issues/830",
-      "published_issue": "https://github.com/microsoft/waza/issues/1057",
-      "title": "Repository-backed evaluations fail workspace capture on an unrelated large tracked recording",
-      "observed_in": ["azd-grpc-contracts/inspect-contract-state", "azd-grpc-contracts/add-preview-field", "azd-grpc-contracts/graduate-beta-service"],
-      "actual": "Actor completes repository inspection, then no graders run because repository/cli/azd/test/functional/testdata/recordings/Test_CLI_Up_Down_GoFuncApp.yaml is 17085977 bytes and exceeds the fixed 16777216-byte per-file capture limit.",
-      "cause": "Default post-execution capture scans the repository even when the evaluation asks only for contract guidance and no diff grader requests that recording. The limits are fixed at 16 MiB per file and 64 MiB total.",
-      "source": ["microsoft/waza@v0.41.0:internal/execution/workspace_capture.go"],
-      "minimal_repro": "From this directory run the pinned release against suites/azd-grpc-contracts/eval.yaml with --task add-preview-field --trials 1 --model gpt-6.1-terra --judge-model gpt-6.1-terra.",
-      "evidence": [
-        "results/dogfood-authenticated-2026-11-16/logs/azd-grpc-contracts.log",
-        "results/dogfood-authenticated-2026-11-16/dashboard/azd-grpc-contracts.json"
+      "related_closed_issue": "https://github.com/microsoft/waza/issues/1057",
+      "published_issue": "https://github.com/microsoft/waza/issues/1168",
+      "title": "Program-graded repository evaluations remain blocked by an unrelated oversized tracked file",
+      "observed_in": [
+        "azd-grpc-contracts/*",
+        "fixture-and-worktree-demo/fixture-notes-summary"
       ],
-      "expected": "Allow explicit bounded capture selection/exclusions or fail preflight for an unsupported repository, without silently pretending a partial capture is complete."
+      "actual": "workspace capture fails on a 17,085,977-byte recording; workspace_capture: none (new in v0.42.0) is rejected because program graders may require workspace evidence; preflight passes so actor work is wasted.",
+      "expected": "Explicit bounded capture selection, or preflight failure naming the file."
     },
     {
-      "id": "WAZA-DOGFOOD-003",
-      "severity": "medium",
-      "classification": "confirmed-dashboard-diagnostic-loss",
-      "published_issue": "https://github.com/microsoft/waza/issues/1056",
-      "title": "Dashboard drops task infrastructure error messages and expands errored rows to no details",
-      "observed_in": ["azd-deploy/deploy-node-api", "azd-grpc-contracts/add-preview-field"],
-      "actual": "Raw native results contain runs[0].error_msg, but the run-detail API TaskResult has no error field. If graders never ran, graderResults is empty and expanding the error row reveals nothing. Users cannot discover the capture-limit cause from the dashboard.",
-      "source": [
-        "microsoft/waza@v0.41.0:internal/webapi/types.go:TaskResult",
-        "microsoft/waza@v0.41.0:internal/webapi/store.go:outcomeToDetail",
-        "microsoft/waza@v0.41.0:web/src/components/RunDetail.tsx:TaskRow"
-      ],
-      "minimal_repro": "Serve the persisted dogfood dashboard directory with v0.41.0, open an errored repository-backed run, and expand a task row. Compare its API response with the raw run.error_msg.",
-      "evidence": [
-        "results/dogfood-authenticated-2026-11-16/dashboard/azd-grpc-contracts.json",
-        "waza-azure-dev-deploy-results.png"
-      ],
-      "expected": "Expose appropriately sanitized per-trial infrastructure errors through the API and render them even when there are no grader results."
+      "id": "WAZA-DOGFOOD-001",
+      "severity": "high",
+      "classification": "confirmed-product-false-positive (still reproduces)",
+      "existing_issue": "https://github.com/microsoft/waza/issues/1115",
+      "confirmation_comment": "https://github.com/microsoft/waza/issues/1115#issuecomment-7321779665",
+      "title": "Live Microsoft Learn gitcommit metadata blocks independent judging",
+      "observed_in": [
+        "azd-deploy/lifecycle-full",
+        "azd-deploy/lifecycle-teardown",
+        "foundry-skill/rule-user-agent-inline"
+      ]
     }
+  ],
+  "previous_release_findings": {
+    "release": "v0.41.0",
+    "resolved": [
+      "https://github.com/microsoft/waza/issues/898 (closed; exact fixture literals shipped in v0.42.0, live metadata continues in #1115)",
+      "https://github.com/microsoft/waza/issues/1056 (closed; dashboard error messages)",
+      "https://github.com/microsoft/waza/issues/1057 (closed with workspace_capture: none; program-graded suites continue in #1168)"
+    ]
+  },
+  "not_adopted": [
+    "workspace_capture: none (v0.42.0) was tested on azd-grpc-contracts and correctly rejected by preflight because its program graders need workspace evidence."
   ],
   "source_suite_observations": [
     {
@@ -99,6 +225,10 @@
       "observation": "The agent did read the observe sub-skill, but the original source pattern observe/observe\\.md$ does not match the recorded Windows path ending in observe\\observe.md.",
       "parity": "The original grader also matches raw argument strings without separator normalization. The conversion retains that source assertion rather than weakening it or misclassifying it as a Waza defect."
     }
+  ],
+  "non_waza_results": [
+    "azd-deploy/environment-create-staging failed its \"Talks about azd env new\" check on v0.42.1 (model or azd guidance behavior).",
+    "foundry-authoring/incremental-second-agent and foundry-skill/route-optimize-instructions produced genuine assertion failures on v0.42.1; route-optimize-instructions keeps the known Windows path-separator source assertion."
   ],
   "limitations_not_filed_as_bugs": [
     "Selected-file independent judge capture is explicitly unsupported on Windows in this release.",
