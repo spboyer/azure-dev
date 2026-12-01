@@ -2,13 +2,13 @@
 // Licensed under the MIT License.
 
 import assert from "node:assert/strict";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import YAML from "yaml";
 import { convertAll, convertTask, root, sourceRoot, timeoutSeconds } from "../scripts/convert.mjs";
-import { assertNewOutputDirectory, compatibilitySummary, requireJudgeAuthentication } from "../scripts/run.mjs";
+import { actorHomeEnvironment, assertNewOutputDirectory, compatibilitySummary, requireJudgeAuthentication } from "../scripts/run.mjs";
 
 test("all seven suites and both full experiment matrices preserve prompts, checks, and trial counts", () => {
     const manifest = convertAll();
@@ -116,4 +116,16 @@ test("missing independent-judge authentication fails before paid actors run", ()
         requireJudgeAuthentication(suites, { [key]: "synthetic-test-value" });
     }
     requireJudgeAuthentication([{ requires_independent_judge: false }], {});
+});
+
+test("actors get an empty Copilot home unless inheritance is explicit", () => {
+    const directory = mkdtempSync(join(tmpdir(), "waza-home-"));
+    try {
+        const { COPILOT_HOME: home } = actorHomeEnvironment(directory, false);
+        assert.equal(home, join(directory, "copilot-home"));
+        assert.deepEqual(readdirSync(home), []);
+        assert.deepEqual(actorHomeEnvironment(directory, true), {});
+    } finally {
+        rmSync(directory, { recursive: true, force: true });
+    }
 });

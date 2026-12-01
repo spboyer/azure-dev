@@ -148,6 +148,11 @@ node scripts\run.mjs --include-experiments --trials 1
 node scripts\run.mjs --include-experiments --trials 1 --model-alias gpt-5.6-terra=gpt-6.1-terra
 ```
 
+Actors run with an empty per-run `COPILOT_HOME`, so personal Copilot
+instructions, MCP servers, and settings do not change results or token usage.
+Authentication comes from the token variables above. Pass
+`--inherit-copilot-home` only to reproduce a personal configuration.
+
 The committed definitions retain the original models and trial counts. Model
 aliases and trial overrides are explicit run provenance, not equivalent baseline
 measurements. `--suite <name>`, `--experiment azd|foundry`, and `--task <id>` select

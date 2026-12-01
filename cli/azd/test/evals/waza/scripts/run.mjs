@@ -112,6 +112,17 @@ export function requireJudgeAuthentication(suites, environment) {
     }
 }
 
+// Personal Copilot instructions, MCP servers, and settings change actor behavior
+// and token usage, so actors get an empty COPILOT_HOME unless explicitly inherited.
+export function actorHomeEnvironment(directory, inherit) {
+    if (inherit) {
+        return {};
+    }
+    const home = join(directory, "copilot-home");
+    mkdirSync(home, { recursive: true });
+    return { COPILOT_HOME: home };
+}
+
 async function invoke(binary, args, logPath, environment) {
     const log = createWriteStream(logPath);
     log.write(`${JSON.stringify({ executable: binary, args, cwd: root })}\n`);
@@ -145,6 +156,7 @@ export async function main() {
             "model-alias": { type: "string", multiple: true, default: [] },
             "task": { type: "string" },
             output: { type: "string" },
+            "inherit-copilot-home": { type: "boolean", default: false },
         },
     });
     for (const key of ["trials", "workers"]) {
@@ -201,10 +213,12 @@ export async function main() {
         mode: values.preflight ? "preflight" : "real-copilot-sdk",
         trials_override: values.trials ? Number(values.trials) : null,
         model_aliases: Object.fromEntries(aliases),
+        copilot_home: values["inherit-copilot-home"] ? "inherited" : "isolated",
         external_skill: existsSync(resolve(root, "..", "skills", ".external", ".skill-ref")) ?
             readFileSync(resolve(root, "..", "skills", ".external", ".skill-ref"), "utf8") : null,
         runs: [],
     };
+    const actorHome = actorHomeEnvironment(directory, values["inherit-copilot-home"]);
     const save = () => writeFileSync(join(directory, "run-manifest.json"), `${JSON.stringify(provenance, null, 2)}\n`);
     save();
     console.log(`${version.stdout.trim()}; ${suites.length} configurations; results: ${directory}`);
@@ -242,7 +256,7 @@ export async function main() {
         save();
         console.log(`Starting ${suite.name}`);
         record.exit_code = await invoke(binary, args, join(directory, "logs", `${suite.name}.log`), {
-            NO_COLOR: "1", AZURE_DEV_COLLECT_TELEMETRY: "no", ...suite.environment,
+            NO_COLOR: "1", AZURE_DEV_COLLECT_TELEMETRY: "no", ...actorHome, ...suite.environment,
         });
         record.finished_at = new Date().toISOString();
         if (!values.preflight && existsSync(resultFile)) {
