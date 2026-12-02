@@ -78,6 +78,12 @@ export function compatibilitySummary(result, suite) {
             grader_errors: checks.some((check) => check.operational_error),
             score: checks.reduce((sum, check) => sum + check.score, 0) / checks.length,
             checks,
+            // Results 1.9 keep graders completed before an operational error as
+            // unscored evidence; record which ran without scoring them.
+            partial_validations: [
+                ...Object.keys(run.partial_validations ?? {}),
+                ...(run.checkpoints ?? []).flatMap((checkpoint) => Object.keys(checkpoint.partial_validations ?? {})),
+            ],
         };
     }));
     const missingTasks = suite.task_ids.filter((id) => !result.tasks.some((task) => task.test_id === id));

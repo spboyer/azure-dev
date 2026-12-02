@@ -79,6 +79,20 @@ test("compatibility aggregation preserves fractional program scores and checkpoi
     assert.equal(compatibilitySummary({ tasks: [] }, suite).complete, false);
 });
 
+test("partial validations are recorded as evidence but never scored", () => {
+    const suite = { threshold: 0.1, task_ids: ["a"], graders: { a: ["early", "late"] } };
+    const summary = compatibilitySummary({ tasks: [{ test_id: "a", runs: [{
+        status: "error", run_number: 1, error_msg: "grader late failed",
+        validations: {},
+        partial_validations: { early: { identifier: "early", type: "text", score: 1, passed: true } },
+        checkpoints: [{ validations: {}, partial_validations: { turn: { identifier: "turn", score: 1, passed: true } } }],
+    }] }] }, suite);
+    assert.deepEqual(summary.trials[0].partial_validations, ["early", "turn"]);
+    assert.equal(summary.trials[0].score, 0);
+    assert.equal(summary.trials[0].missing_checks, true);
+    assert.equal(summary.passed, false);
+});
+
 test("grader operational errors and invalid adapter verdicts never satisfy a permissive source threshold", () => {
     const suite = { threshold: 0.1, task_ids: ["a"], graders: { a: ["broken", "good"] } };
     for (const broken of [
