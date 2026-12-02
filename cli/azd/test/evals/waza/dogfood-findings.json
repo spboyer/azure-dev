@@ -1,234 +1,184 @@
 {
-  "date": "2026-12-01",
-  "waza_release": "v0.42.1",
-  "baseline_release": "v0.41.0",
+  "date": "2026-12-02",
+  "waza_release": "v0.42.2",
+  "baseline_release": "v0.42.1",
   "azure_dev_source": "8feb205303d4d5ffe9c85f6203fa90ab24e620c5",
   "platform": "Windows amd64",
   "publication": "Sanitized reports published by the dogfood automation; raw evaluation evidence remains local.",
   "published_reports": [
-    "https://github.com/microsoft/waza/issues/1167",
-    "https://github.com/microsoft/waza/issues/1168",
-    "https://github.com/microsoft/waza/issues/1115#issuecomment-7321779665",
-    "https://github.com/microsoft/waza/issues/1116#issuecomment-7321781863"
+    "https://github.com/microsoft/waza/issues/1115#issuecomment-7348364638",
+    "https://github.com/microsoft/waza/issues/1167#issuecomment-7348365422",
+    "https://github.com/microsoft/waza/issues/1168#issuecomment-7348366156"
   ],
   "primary_run": {
     "scope": "Seven core suites, one trial per task, isolated actor COPILOT_HOME; experiment matrices not run.",
     "directories": {
-      "v0.42.1": "results/iso-v0.42.1",
-      "v0.41.0": "results/iso-v0.41.0 (baseline worktree)"
-    },
-    "explicit_model_alias": {
-      "gpt-5.6-terra": "gpt-6.1-terra (baseline definitions only)"
+      "v0.42.2": "results/iso-v0.42.2",
+      "v0.42.1": "results/iso-v0.42.1 (baseline worktree)"
     },
     "wall_clock_minutes": {
-      "v0.42.1": 11.7,
-      "v0.41.0": 11.7
+      "v0.42.2": 11.29,
+      "v0.42.1": 13.15
     },
-    "suites": {
-      "v0.42.1": {
-        "azd-deploy": {
-          "passed": 5,
-          "tasks": 8,
-          "errors": 2,
-          "duration": "1m16s",
-          "ai_credits": 10.24,
-          "input_tokens": 342205,
-          "output_tokens": 3341
-        },
-        "azd-grpc-contracts": {
-          "passed": 0,
-          "tasks": 3,
-          "errors": 3,
-          "duration": "3m25s",
-          "ai_credits": 19.06,
-          "input_tokens": 555641,
-          "output_tokens": 5635
-        },
-        "azd-qna": {
-          "passed": 2,
-          "tasks": 2,
-          "errors": 0,
-          "duration": "20s",
-          "ai_credits": 4.36,
-          "input_tokens": 119510,
-          "output_tokens": 948
-        },
-        "foundry-authoring": {
-          "passed": 0,
-          "tasks": 2,
-          "errors": 1,
-          "duration": "1m43s",
-          "ai_credits": 6.45,
-          "input_tokens": 346229,
-          "output_tokens": 3075
-        },
-        "foundry-cli": {
-          "passed": 0,
-          "tasks": 2,
-          "errors": 2,
-          "duration": "42s",
-          "ai_credits": 4.1,
-          "input_tokens": 139390,
-          "output_tokens": 1563
-        },
-        "foundry-skill": {
-          "passed": 0,
-          "tasks": 2,
-          "errors": 1,
-          "duration": "1m03s",
-          "ai_credits": 10.74,
-          "input_tokens": 520447,
-          "output_tokens": 2416
-        },
-        "fixture-and-worktree-demo": {
-          "passed": 0,
-          "tasks": 1,
-          "errors": 1,
-          "duration": "2m08s",
-          "ai_credits": 7.7,
-          "input_tokens": 93159,
-          "output_tokens": 416
-        }
+    "totals": {
+      "v0.42.2": {
+        "passed": "10/20",
+        "ai_credits": 61.99,
+        "input_tokens": 1950154,
+        "output_tokens": 16839
       },
-      "v0.41.0": {
-        "azd-deploy": {
-          "passed": 6,
-          "tasks": 8,
-          "errors": 2,
-          "duration": "1m36s",
-          "ai_credits": 20.18,
-          "input_tokens": 397932,
-          "output_tokens": 3920
-        },
-        "azd-grpc-contracts": {
-          "passed": 0,
-          "tasks": 3,
-          "errors": 3,
-          "duration": "3m21s",
-          "ai_credits": 21.63,
-          "input_tokens": 476170,
-          "output_tokens": 6081
-        },
-        "azd-qna": {
-          "passed": 1,
-          "tasks": 2,
-          "errors": 0,
-          "duration": "22s",
-          "ai_credits": 6.29,
-          "input_tokens": 125540,
-          "output_tokens": 962
-        },
-        "foundry-authoring": {
-          "passed": 0,
-          "tasks": 2,
-          "errors": 2,
-          "duration": "1m25s",
-          "ai_credits": 7.67,
-          "input_tokens": 283171,
-          "output_tokens": 2643
-        },
-        "foundry-cli": {
-          "passed": 0,
-          "tasks": 2,
-          "errors": 2,
-          "duration": "46s",
-          "ai_credits": 6.05,
-          "input_tokens": 151684,
-          "output_tokens": 1545
-        },
-        "foundry-skill": {
-          "passed": 0,
-          "tasks": 2,
-          "errors": 1,
-          "duration": "59s",
-          "ai_credits": 12.15,
-          "input_tokens": 477412,
-          "output_tokens": 2711
-        },
-        "fixture-and-worktree-demo": {
-          "passed": 0,
-          "tasks": 1,
-          "errors": 1,
-          "duration": "2m13s",
-          "ai_credits": 8.41,
-          "input_tokens": 117890,
-          "output_tokens": 539
-        }
+      "v0.42.1": {
+        "passed": "8/20",
+        "ai_credits": 61.4,
+        "input_tokens": 2270799,
+        "output_tokens": 18644
       }
     },
-    "interpretation": "One trial per task: totals are 7/20 passed on both versions; differences in individual verdicts are within single-trial noise. v0.42.1 used 62.65 AI credits versus 82.38 for v0.41.0 (-24%) with 2,116,581 versus 2,029,799 input tokens (+4%); wall clock was equal."
+    "suites": {
+      "azd-deploy": {
+        "passed": {
+          "v0.42.1": "6/8",
+          "v0.42.2": "7/8"
+        },
+        "duration_s": {
+          "v0.42.1": 175,
+          "v0.42.2": 156
+        },
+        "ai_credits": {
+          "v0.42.1": 12.48,
+          "v0.42.2": 11.89
+        }
+      },
+      "azd-grpc-contracts": {
+        "passed": {
+          "v0.42.1": "0/3",
+          "v0.42.2": "0/3"
+        },
+        "duration_s": {
+          "v0.42.1": 155,
+          "v0.42.2": 172
+        },
+        "ai_credits": {
+          "v0.42.1": 17.55,
+          "v0.42.2": 16.86
+        }
+      },
+      "azd-qna": {
+        "passed": {
+          "v0.42.1": "2/2",
+          "v0.42.2": "2/2"
+        },
+        "duration_s": {
+          "v0.42.1": 28,
+          "v0.42.2": 42
+        },
+        "ai_credits": {
+          "v0.42.1": 3.24,
+          "v0.42.2": 5.01
+        }
+      },
+      "foundry-authoring": {
+        "passed": {
+          "v0.42.1": "0/2",
+          "v0.42.2": "1/2"
+        },
+        "duration_s": {
+          "v0.42.1": 182,
+          "v0.42.2": 92
+        },
+        "ai_credits": {
+          "v0.42.1": 7.81,
+          "v0.42.2": 6.44
+        }
+      },
+      "foundry-cli": {
+        "passed": {
+          "v0.42.1": "0/2",
+          "v0.42.2": "0/2"
+        },
+        "duration_s": {
+          "v0.42.1": 66,
+          "v0.42.2": 62
+        },
+        "ai_credits": {
+          "v0.42.1": 3.89,
+          "v0.42.2": 3.51
+        }
+      },
+      "foundry-skill": {
+        "passed": {
+          "v0.42.1": "0/2",
+          "v0.42.2": "0/2"
+        },
+        "duration_s": {
+          "v0.42.1": 123,
+          "v0.42.2": 86
+        },
+        "ai_credits": {
+          "v0.42.1": 11.78,
+          "v0.42.2": 9.99
+        }
+      },
+      "fixture-and-worktree-demo": {
+        "passed": {
+          "v0.42.1": "0/1",
+          "v0.42.2": "0/1"
+        },
+        "duration_s": {
+          "v0.42.1": 29,
+          "v0.42.2": 33
+        },
+        "ai_credits": {
+          "v0.42.1": 4.63,
+          "v0.42.2": 8.3
+        }
+      }
+    }
   },
-  "actor_isolation": {
-    "observation": "With the default personal Copilot home, azd-deploy on v0.42.1 passed 0/8 (8 errors, 693,895 tokens, 24.76 credits, about 6 minutes); with an empty home it passed 4/8 (385,351 tokens, 12.69 credits, about 1.5 minutes).",
-    "change": "scripts/run.mjs now gives each run an empty COPILOT_HOME unless --inherit-copilot-home is passed.",
-    "existing_issue": "https://github.com/microsoft/waza/issues/1116"
-  },
+  "adopted": [
+    "results 1.9 partial_validations are recorded per trial as unscored evidence in compatibility reports (scripts/run.mjs)."
+  ],
   "findings": [
     {
-      "id": "WAZA-DOGFOOD-004",
-      "severity": "high",
-      "classification": "confirmed-product-false-positive",
-      "published_issue": "https://github.com/microsoft/waza/issues/1167",
-      "title": "CLI version output with a build commit hash blocks independent judging",
-      "observed_in": [
-        "foundry-authoring/migrate-legacy-agent-definition",
-        "foundry-cli/discover-command-surface",
-        "foundry-cli/diagnose-broken-project"
-      ],
-      "actual": "azd version prints (commit <40 hex>); the default azure_openai_key detector withholds required tool evidence as redacted_required and no judge verdict is produced.",
-      "minimal_repro": "A shell command printing a synthetic version banner with a 40-hex commit exits 2 on v0.42.1; declaring the exact value in evidence_context.non_secret_literals makes it pass, but the value is not known before the run.",
-      "expected": "Public build identifiers in shell output should be judgeable through a reviewed evaluator-controlled mechanism, or fail before actor execution."
-    },
-    {
-      "id": "WAZA-DOGFOOD-005",
-      "severity": "high",
-      "classification": "confirmed-repository-evaluation-blocker",
-      "related_closed_issue": "https://github.com/microsoft/waza/issues/1057",
-      "published_issue": "https://github.com/microsoft/waza/issues/1168",
-      "title": "Program-graded repository evaluations remain blocked by an unrelated oversized tracked file",
-      "observed_in": [
-        "azd-grpc-contracts/*",
-        "fixture-and-worktree-demo/fixture-notes-summary"
-      ],
-      "actual": "workspace capture fails on a 17,085,977-byte recording; workspace_capture: none (new in v0.42.0) is rejected because program graders may require workspace evidence; preflight passes so actor work is wasted.",
-      "expected": "Explicit bounded capture selection, or preflight failure naming the file."
-    },
-    {
-      "id": "WAZA-DOGFOOD-001",
-      "severity": "high",
-      "classification": "confirmed-product-false-positive (still reproduces)",
-      "existing_issue": "https://github.com/microsoft/waza/issues/1115",
-      "confirmation_comment": "https://github.com/microsoft/waza/issues/1115#issuecomment-7321779665",
-      "title": "Live Microsoft Learn gitcommit metadata blocks independent judging",
+      "issue": "https://github.com/microsoft/waza/issues/1115",
+      "status": "still reproduces on v0.42.2",
       "observed_in": [
         "azd-deploy/lifecycle-full",
-        "azd-deploy/lifecycle-teardown",
+        "foundry-skill/route-optimize-instructions",
         "foundry-skill/rule-user-agent-inline"
+      ]
+    },
+    {
+      "issue": "https://github.com/microsoft/waza/issues/1167",
+      "status": "still reproduces on v0.42.2",
+      "observed_in": [
+        "foundry-cli/discover-command-surface"
+      ]
+    },
+    {
+      "issue": "https://github.com/microsoft/waza/issues/1168",
+      "status": "still reproduces on v0.42.2",
+      "observed_in": [
+        "azd-grpc-contracts (3 tasks)",
+        "fixture-and-worktree-demo/fixture-notes-summary"
       ]
     }
   ],
   "previous_release_findings": {
-    "release": "v0.41.0",
-    "resolved": [
-      "https://github.com/microsoft/waza/issues/898 (closed; exact fixture literals shipped in v0.42.0, live metadata continues in #1115)",
-      "https://github.com/microsoft/waza/issues/1056 (closed; dashboard error messages)",
-      "https://github.com/microsoft/waza/issues/1057 (closed with workspace_capture: none; program-graded suites continue in #1168)"
+    "release": "v0.42.1",
+    "resolved_or_improved": [
+      "foundry-authoring/migrate-legacy-agent-deployment and azd-deploy/teardown no longer hit redacted judge evidence in this run (nondeterministic agent output; not claimed as fixed)."
+    ],
+    "open": [
+      "#1115",
+      "#1116",
+      "#1167",
+      "#1168"
     ]
   },
-  "not_adopted": [
-    "workspace_capture: none (v0.42.0) was tested on azd-grpc-contracts and correctly rejected by preflight because its program graders need workspace evidence."
-  ],
-  "source_suite_observations": [
-    {
-      "task": "foundry-skill/route-optimize-instructions",
-      "classification": "preserved-source-Windows-portability-issue",
-      "observation": "The agent did read the observe sub-skill, but the original source pattern observe/observe\\.md$ does not match the recorded Windows path ending in observe\\observe.md.",
-      "parity": "The original grader also matches raw argument strings without separator normalization. The conversion retains that source assertion rather than weakening it or misclassifying it as a Waza defect."
-    }
-  ],
   "non_waza_results": [
-    "azd-deploy/environment-create-staging failed its \"Talks about azd env new\" check on v0.42.1 (model or azd guidance behavior).",
-    "foundry-authoring/incremental-second-agent and foundry-skill/route-optimize-instructions produced genuine assertion failures on v0.42.1; route-optimize-instructions keeps the known Windows path-separator source assertion."
+    "foundry-authoring/incremental-second-agent and foundry-cli/diagnose-broken-project failed genuine assertions (model behavior).",
+    "foundry-skill/route-optimize-instructions keeps the source Windows path-separator assertion issue."
   ],
   "limitations_not_filed_as_bugs": [
     "Selected-file independent judge capture is explicitly unsupported on Windows in this release.",
