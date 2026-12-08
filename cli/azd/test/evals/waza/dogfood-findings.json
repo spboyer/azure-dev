@@ -1,144 +1,161 @@
 {
   "date": "2026-12-08",
-  "waza_release": "v0.42.3",
-  "baseline_release": "v0.42.2",
-  "azure_dev_source": "8feb205303d4d5ffe9c85f6203fa90ab24e620c5",
+  "waza_release": "v0.42.4",
+  "baseline_release": "v0.42.3",
+  "azure_dev_source": "e4ef7eb74 (skill reference sync)",
   "platform": "Windows amd64",
   "publication": "Sanitized reports published by the dogfood automation; raw evaluation evidence remains local.",
   "published_reports": [
-    "https://github.com/microsoft/waza/issues/1167#issuecomment-7523498736",
-    "https://github.com/microsoft/waza/issues/1257"
+    "https://github.com/microsoft/waza/issues/1167#issuecomment-7534459011",
+    "https://github.com/microsoft/waza/issues/1257#issuecomment-7534459526"
   ],
   "primary_run": {
     "scope": "Seven core suites, one trial per task, isolated actor COPILOT_HOME; experiment matrices not run.",
     "directories": {
-      "v0.42.3": "results/iso-v0.42.3",
-      "v0.42.2": "results/iso-v0.42.2 (baseline worktree)"
+      "v0.42.4": "results/iso-v0.42.4",
+      "v0.42.3": "results/iso-v0.42.3 (baseline worktree)"
     },
     "wall_clock_minutes": {
-      "v0.42.3": 8.67,
-      "v0.42.2": 11.4
+      "v0.42.4": 5.54,
+      "v0.42.3": 7.7
     },
     "totals": {
-      "v0.42.3": {
-        "passed": "9/20",
-        "ai_credits": 39.63,
-        "input_tokens": 1556929,
-        "output_tokens": 12199
-      },
-      "v0.42.2": {
+      "v0.42.4": {
         "passed": "11/20",
-        "ai_credits": 66.6,
-        "input_tokens": 2229573,
-        "output_tokens": 20542
+        "ai_credits": 42.06,
+        "input_tokens": 1762347,
+        "output_tokens": 12327
+      },
+      "v0.42.3": {
+        "passed": "12/20",
+        "ai_credits": 39.02,
+        "input_tokens": 1633560,
+        "output_tokens": 14142
       }
     },
     "suites": {
       "azd-deploy": {
         "passed": {
-          "v0.42.2": "8/8",
-          "v0.42.3": "7/8"
+          "v0.42.3": "8/8",
+          "v0.42.4": "8/8"
         },
         "duration_s": {
-          "v0.42.2": 108,
-          "v0.42.3": 115
+          "v0.42.3": 74,
+          "v0.42.4": 76
         },
         "ai_credits": {
-          "v0.42.2": 13.96,
-          "v0.42.3": 16.05
+          "v0.42.3": 12.63,
+          "v0.42.4": 14.92
         }
       },
       "azd-grpc-contracts": {
         "passed": {
-          "v0.42.2": "0/3",
-          "v0.42.3": "0/3"
+          "v0.42.3": "0/3",
+          "v0.42.4": "0/3"
         },
         "duration_s": {
-          "v0.42.2": 231,
-          "v0.42.3": 112
+          "v0.42.3": 89,
+          "v0.42.4": 58
         },
         "ai_credits": {
-          "v0.42.2": 20.37,
-          "v0.42.3": 0
+          "v0.42.3": 0,
+          "v0.42.4": 0
         }
       },
       "azd-qna": {
         "passed": {
-          "v0.42.2": "2/2",
-          "v0.42.3": "2/2"
+          "v0.42.3": "2/2",
+          "v0.42.4": "2/2"
         },
         "duration_s": {
-          "v0.42.2": 25,
-          "v0.42.3": 28
+          "v0.42.3": 22,
+          "v0.42.4": 19
         },
         "ai_credits": {
-          "v0.42.2": 3.18,
-          "v0.42.3": 3.99
+          "v0.42.3": 3.36,
+          "v0.42.4": 4.53
         }
       },
       "foundry-authoring": {
         "passed": {
-          "v0.42.2": "1/2",
-          "v0.42.3": "0/2"
+          "v0.42.3": "1/2",
+          "v0.42.4": "0/2"
         },
         "duration_s": {
-          "v0.42.2": 193,
-          "v0.42.3": 69
+          "v0.42.3": 125,
+          "v0.42.4": 47
         },
         "ai_credits": {
-          "v0.42.2": 7.89,
-          "v0.42.3": 6.48
+          "v0.42.3": 7.93,
+          "v0.42.4": 6.57
         }
       },
       "foundry-cli": {
         "passed": {
-          "v0.42.2": "0/2",
-          "v0.42.3": "0/2"
+          "v0.42.3": "1/2",
+          "v0.42.4": "1/2"
         },
         "duration_s": {
-          "v0.42.2": 38,
-          "v0.42.3": 51
+          "v0.42.3": 51,
+          "v0.42.4": 28
         },
         "ai_credits": {
-          "v0.42.2": 3.42,
-          "v0.42.3": 3.85
+          "v0.42.3": 3.96,
+          "v0.42.4": 4.28
         }
       },
       "foundry-skill": {
         "passed": {
-          "v0.42.2": "0/2",
-          "v0.42.3": "0/2"
+          "v0.42.3": "0/2",
+          "v0.42.4": "0/2"
         },
         "duration_s": {
-          "v0.42.2": 36,
-          "v0.42.3": 73
+          "v0.42.3": 46,
+          "v0.42.4": 44
         },
         "ai_credits": {
-          "v0.42.2": 9.44,
-          "v0.42.3": 9.25
+          "v0.42.3": 11.14,
+          "v0.42.4": 11.76
         }
       },
       "fixture-and-worktree-demo": {
         "passed": {
-          "v0.42.2": "0/1",
-          "v0.42.3": "0/1"
+          "v0.42.3": "0/1",
+          "v0.42.4": "0/1"
         },
         "duration_s": {
-          "v0.42.2": 48,
-          "v0.42.3": 71
+          "v0.42.3": 38,
+          "v0.42.4": 34
         },
         "ai_credits": {
-          "v0.42.2": 8.33,
-          "v0.42.3": 0
+          "v0.42.3": 0,
+          "v0.42.4": 0
         }
       }
     }
   },
   "adopted": [
-    "results 1.9 partial_validations are recorded per trial as unscored evidence in compatibility reports (scripts/run.mjs).",
-    "config.workspace_capture_precheck: true is emitted for suites with repository (git) workspaces (scripts/convert.mjs), so oversized-file capture failures stop before the actor starts (microsoft/waza#1243)."
+    "No new Waza capabilities to adopt: v0.42.4 only removes retired model defaults, and the suites pass explicit actor and judge models."
   ],
   "findings": [
+    {
+      "issue": "https://github.com/microsoft/waza/issues/1167",
+      "status": "still reproduces on v0.42.4; explains the one-task pass-rate difference versus v0.42.3 (affected task varies per run)",
+      "observed_in": [
+        "v0.42.4: foundry-authoring/migrate-legacy-agent-definition",
+        "v0.42.3: foundry-cli/discover-command-surface"
+      ]
+    },
+    {
+      "issue": "https://github.com/microsoft/waza/issues/1257",
+      "status": "still reproduces on v0.42.4; precheck fails fast with 0 credits",
+      "observed_in": [
+        "azd-grpc-contracts (3 tasks)",
+        "fixture-and-worktree-demo/fixture-notes-summary"
+      ]
+    }
+  ],
+  "previous_release_findings": [
     {
       "issue": "https://github.com/microsoft/waza/issues/1167",
       "status": "still reproduces on v0.42.3; accounts for both tasks that newly failed versus v0.42.2",
@@ -163,36 +180,11 @@
       "observed_in": []
     }
   ],
-  "previous_release_findings": [
-    {
-      "issue": "https://github.com/microsoft/waza/issues/1115",
-      "status": "still reproduces on v0.42.2",
-      "observed_in": [
-        "azd-deploy/lifecycle-full",
-        "foundry-skill/route-optimize-instructions",
-        "foundry-skill/rule-user-agent-inline"
-      ]
-    },
-    {
-      "issue": "https://github.com/microsoft/waza/issues/1167",
-      "status": "still reproduces on v0.42.2",
-      "observed_in": [
-        "foundry-cli/discover-command-surface"
-      ]
-    },
-    {
-      "issue": "https://github.com/microsoft/waza/issues/1168",
-      "status": "still reproduces on v0.42.2",
-      "observed_in": [
-        "azd-grpc-contracts (3 tasks)",
-        "fixture-and-worktree-demo/fixture-notes-summary"
-      ]
-    }
-  ],
   "non_waza_results": [
-    "v0.42.3: foundry-authoring/incremental-second-agent failed a genuine program check (debug logging); foundry-skill/rule-user-agent-inline failed the user-agent check and judge (model behavior).",
-    "foundry-skill/route-optimize-instructions failed 'reads the observe sub-skill' (source Windows path-separator assertion issue).",
-    "Model routing unchanged by v0.42.3 auto-model default: actor gpt-6.1-terra; judges follow source suite settings."
+    "foundry-authoring/incremental-second-agent failed a genuine program check (debug logging) on both versions.",
+    "foundry-cli/diagnose-broken-project failed on v0.42.4 because the actor never ran the doctor command (model behavior); passed on v0.42.3.",
+    "foundry-skill/rule-user-agent-inline failed the user-agent check and judge on both versions (model behavior).",
+    "foundry-skill/route-optimize-instructions failed 'reads the observe sub-skill' on both versions (source Windows path-separator assertion issue)."
   ],
   "limitations_not_filed_as_bugs": [
     "Selected-file independent judge capture is explicitly unsupported on Windows in this release.",
