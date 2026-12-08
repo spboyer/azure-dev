@@ -115,7 +115,7 @@ not a sandbox. CI installs into a job-local dir.
 
 ## Side-by-side Waza dogfood
 
-`waza/` is a native Waza **v0.42.3** conversion of all seven suites and both
+`waza/` is a native Waza **v0.42.4** conversion of all seven suites and both
 experiment matrices above. Vally definitions, dependencies, and CI remain
 unchanged. Regenerate the mirror after editing the original definitions:
 
@@ -134,7 +134,7 @@ npm run experiment:azd
 npm run experiment:foundry
 ```
 
-Use the official [v0.42.3 release](https://github.com/microsoft/waza/releases/tag/v0.42.3).
+Use the official [v0.42.4 release](https://github.com/microsoft/waza/releases/tag/v0.42.4).
 The launcher rejects other versions and checks the published Windows amd64
 SHA-256 when given an absolute binary path. Copilot authentication, the source
 models, and the Foundry extensions listed above are still required. Fetch the
