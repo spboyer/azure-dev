@@ -25,6 +25,9 @@ test("all seven suites and both full experiment matrices preserve prompts, check
         assert.equal(spec.config.judge_model, source.defaults.judge_model);
         assert.equal(spec.tasks.length, source.stimuli.length);
         assert.equal(Boolean(spec.config.disabled_skills), suite.skills.length === 0);
+        const usesRepository = Boolean(source.environment?.git) ||
+            source.stimuli.some((stimulus) => stimulus.environment?.git);
+        assert.equal(spec.config.workspace_capture_precheck ?? false, usesRepository);
         source.stimuli.forEach((stimulus, index) => {
             const taskYaml = readFileSync(join(root, "suites", suite.spec.split(/[\\/]/)[1], spec.tasks[index]), "utf8");
             assert(!/[ \t]+$/m.test(taskYaml), "Serialized fixture content must not introduce trailing whitespace");

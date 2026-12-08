@@ -19,6 +19,7 @@ config:
   skill_directories: []
   disabled_skills:
     - "*"
+  workspace_capture_precheck: true
 metrics:
   - name: task_completion
     weight: 1

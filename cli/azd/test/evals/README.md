@@ -115,7 +115,7 @@ not a sandbox. CI installs into a job-local dir.
 
 ## Side-by-side Waza dogfood
 
-`waza/` is a native Waza **v0.42.2** conversion of all seven suites and both
+`waza/` is a native Waza **v0.42.3** conversion of all seven suites and both
 experiment matrices above. Vally definitions, dependencies, and CI remain
 unchanged. Regenerate the mirror after editing the original definitions:
 
@@ -134,7 +134,7 @@ npm run experiment:azd
 npm run experiment:foundry
 ```
 
-Use the official [v0.42.2 release](https://github.com/microsoft/waza/releases/tag/v0.42.2).
+Use the official [v0.42.3 release](https://github.com/microsoft/waza/releases/tag/v0.42.3).
 The launcher rejects other versions and checks the published Windows amd64
 SHA-256 when given an absolute binary path. Copilot authentication, the source
 models, and the Foundry extensions listed above are still required. Fetch the
@@ -191,6 +191,9 @@ Point the released dashboard at that run's `dashboard/` directory:
   inside `repository/`; the starter's note fixtures remain at the outer root
   alongside that checkout. No fixture is overlaid into an existing native
   worktree, which Waza cannot materialize in that order.
+- Suites that stage a repository worktree set `workspace_capture_precheck`, so
+  files above Waza's capture limit fail the task before the paid actor session
+  starts rather than after it.
 - Environment variables are applied by the launcher, not unsupported task YAML.
   Foundry CLI prompts are offline/read-only, but graders detect violations after
   execution and are not an execution sandbox. Do not run these with production

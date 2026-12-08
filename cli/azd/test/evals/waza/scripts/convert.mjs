@@ -196,6 +196,11 @@ function buildSuite(sourceFile, source, folder, overrides = {}) {
     if (!skills.length) {
         spec.config.disabled_skills = ["*"];
     }
+    // Repository worktrees can contain files above the capture limit; fail
+    // before the paid actor session instead of after it.
+    if (source.environment?.git || source.stimuli.some((stimulus) => stimulus.environment?.git)) {
+        spec.config.workspace_capture_precheck = true;
+    }
     for (const stimulus of source.stimuli) {
         writeYaml(join(directory, "tasks", `${stimulus.name}.yaml`), convertTask(stimulus, source.environment));
     }

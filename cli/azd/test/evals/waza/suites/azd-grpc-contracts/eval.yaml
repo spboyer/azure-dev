@@ -12,6 +12,7 @@ config:
   inject_skill_body: false
   skill_directories:
     - ..\..\..\..\..\..\..\.github\skills\azd-grpc-contracts
+  workspace_capture_precheck: true
 metrics:
   - name: task_completion
     weight: 1
