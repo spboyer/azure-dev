@@ -181,10 +181,10 @@
     }
   ],
   "non_waza_results": [
-    "foundry-authoring/incremental-second-agent failed a genuine program check (debug logging) on both versions.",
-    "foundry-cli/diagnose-broken-project failed on v0.42.4 because the actor never ran the doctor command (model behavior); passed on v0.42.3.",
-    "foundry-skill/rule-user-agent-inline failed the user-agent check and judge on both versions (model behavior).",
-    "foundry-skill/route-optimize-instructions failed 'reads the observe sub-skill' on both versions (source Windows path-separator assertion issue)."
+    "[underlying azd behavior] foundry-authoring/incremental-second-agent failed a genuine program check (debug logging) on both versions; report only.",
+    "[underlying azd behavior] foundry-cli/diagnose-broken-project failed on v0.42.4 because the actor never ran the doctor command (model behavior); passed on v0.42.3; report only.",
+    "[underlying azd behavior] foundry-skill/rule-user-agent-inline failed the user-agent check and judge on both versions (model behavior); report only.",
+    "[environment] foundry-skill/route-optimize-instructions failed 'reads the observe sub-skill' on both versions: the agent did view observe\\observe.md, but the source assertion matches POSIX separators only and the run host is Windows. Not an eval-conversion problem (the converted check intentionally keeps source parity); report only."
   ],
   "limitations_not_filed_as_bugs": [
     "Selected-file independent judge capture is explicitly unsupported on Windows in this release.",
