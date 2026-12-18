@@ -1,98 +1,200 @@
 {
-  "date": "2026-12-17",
-  "waza_release": "v0.42.6",
-  "baseline_release": "v0.42.5",
-  "azure_dev_source": "4ef6406ba (eval sources identical to upstream main)",
+  "date": "2026-12-18",
+  "waza_release": "v0.42.8",
+  "baseline_release": "v0.42.6",
+  "intermediate_releases": [
+    "v0.42.7 (CI and release-pipeline fixes only; no eval-affecting changes)"
+  ],
+  "azd_extension_release": "azd-ext-microsoft-azd-waza_0.42.8 published",
+  "azure_dev_source": "9be0e5c26 (eval sources identical to upstream; regeneration changed release metadata only)",
   "platform": "Windows amd64",
-  "binary_verification": "waza-windows-amd64.exe SHA-256 1bdc0b13c0993c3cb1d955a6316c9e287ba06a4362849d932e98b822885838b5 matches the .sha256 sidecar and checksums.txt; gh attestation verify passed.",
+  "binary_verification": "waza-windows-amd64.exe for v0.42.8 matches the .sha256 sidecar and checksums.txt; gh attestation verify passed.",
   "publication": "Sanitized reports published by the dogfood automation; raw evaluation evidence remains local.",
   "published_reports": [
-    "https://github.com/microsoft/waza/issues/1421",
-    "https://github.com/microsoft/waza/issues/1422"
+    "https://github.com/microsoft/waza/issues/1257#issuecomment-7850832855"
   ],
   "primary_run": {
-    "scope": "Seven core suites, one trial per task, isolated actor COPILOT_HOME; experiment matrices not run.",
-    "directories": {
-      "v0.42.6": "results/iso-v0.42.6",
-      "v0.42.5": "results/iso-v0.42.5 (baseline worktree)",
-      "v0.42.6 reruns": "results/rerun-v0.42.6-*",
-      "timing reruns": "results/perf-0.42.6-{1,2} and results/perf-0.42.5-{1,2} (baseline worktree)"
-    },
+    "scope": "Seven core suites, default per-suite trial counts, isolated actor COPILOT_HOME; v0.42.8 and v0.42.6 (baseline worktree) ran concurrently on the same machine; experiment matrices not run.",
     "wall_clock_minutes": {
-      "v0.42.5": 4.92,
-      "v0.42.6": 5.25
+      "v0.42.6": 19.18,
+      "v0.42.8": 17.47
     },
     "totals": {
-      "v0.42.6": {
+      "v0.42.8": {
         "passed": "8/20",
-        "errors": 6,
-        "ai_credits": 40.76,
-        "input_tokens": 1439979,
-        "output_tokens": 11540
+        "errors": 4,
+        "ai_credits": 86.12
       },
-      "v0.42.5": {
-        "passed": "11/20",
-        "errors": 5,
-        "ai_credits": 35.57,
-        "input_tokens": 1354053,
-        "output_tokens": 12295
+      "v0.42.6": {
+        "passed": "7/20",
+        "errors": 6,
+        "ai_credits": 93.81
       }
     },
     "suites": {
-      "azd-deploy": { "passed": { "v0.42.5": "8/8", "v0.42.6": "6/8" }, "duration_s": { "v0.42.5": 62, "v0.42.6": 63 }, "ai_credits": { "v0.42.5": 11.77, "v0.42.6": 13.64 } },
-      "azd-grpc-contracts": { "passed": { "v0.42.5": "0/3", "v0.42.6": "0/3" }, "duration_s": { "v0.42.5": 56, "v0.42.6": 74 }, "ai_credits": { "v0.42.5": 0, "v0.42.6": 0 } },
-      "azd-qna": { "passed": { "v0.42.5": "2/2", "v0.42.6": "2/2" }, "duration_s": { "v0.42.5": 21, "v0.42.6": 18 }, "ai_credits": { "v0.42.5": 3.75, "v0.42.6": 5.28 } },
-      "foundry-authoring": { "passed": { "v0.42.5": "1/2", "v0.42.6": "0/2" }, "duration_s": { "v0.42.5": 61, "v0.42.6": 57 }, "ai_credits": { "v0.42.5": 7.76, "v0.42.6": 7.48 } },
-      "foundry-cli": { "passed": { "v0.42.5": "0/2", "v0.42.6": "0/2" }, "duration_s": { "v0.42.5": 29, "v0.42.6": 29 }, "ai_credits": { "v0.42.5": 4.71, "v0.42.6": 3.58 } },
-      "foundry-skill": { "passed": { "v0.42.5": "0/2", "v0.42.6": "0/2" }, "duration_s": { "v0.42.5": 33, "v0.42.6": 33 }, "ai_credits": { "v0.42.5": 7.58, "v0.42.6": 10.77 } },
-      "fixture-and-worktree-demo": { "passed": { "v0.42.5": "0/1", "v0.42.6": "0/1" }, "duration_s": { "v0.42.5": 26, "v0.42.6": 41 }, "ai_credits": { "v0.42.5": 0, "v0.42.6": 0 } }
+      "azd-deploy": {
+        "passed": {
+          "v0.42.6": "6/8",
+          "v0.42.8": "6/8"
+        },
+        "duration_s": {
+          "v0.42.6": 298,
+          "v0.42.8": 276
+        },
+        "ai_credits": {
+          "v0.42.6": 40.26,
+          "v0.42.8": 40.33
+        },
+        "score": {
+          "v0.42.6": 0.875,
+          "v0.42.8": 0.896
+        }
+      },
+      "azd-grpc-contracts": {
+        "passed": {
+          "v0.42.6": "0/3",
+          "v0.42.8": "0/3"
+        },
+        "duration_s": {
+          "v0.42.6": 202,
+          "v0.42.8": 224
+        },
+        "ai_credits": {
+          "v0.42.6": 0,
+          "v0.42.8": 0
+        },
+        "score": {
+          "v0.42.6": 0,
+          "v0.42.8": 0
+        }
+      },
+      "azd-qna": {
+        "passed": {
+          "v0.42.6": "1/2",
+          "v0.42.8": "1/2"
+        },
+        "duration_s": {
+          "v0.42.6": 130,
+          "v0.42.8": 90
+        },
+        "ai_credits": {
+          "v0.42.6": 10.97,
+          "v0.42.8": 9.09
+        },
+        "score": {
+          "v0.42.6": 0.917,
+          "v0.42.8": 0.917
+        }
+      },
+      "foundry-authoring": {
+        "passed": {
+          "v0.42.6": "0/2",
+          "v0.42.8": "1/2"
+        },
+        "duration_s": {
+          "v0.42.6": 303,
+          "v0.42.8": 250
+        },
+        "ai_credits": {
+          "v0.42.6": 19.62,
+          "v0.42.8": 16.25
+        },
+        "score": {
+          "v0.42.6": 0.167,
+          "v0.42.8": 0.833
+        }
+      },
+      "foundry-cli": {
+        "passed": {
+          "v0.42.6": "0/2",
+          "v0.42.8": "0/2"
+        },
+        "duration_s": {
+          "v0.42.6": 82,
+          "v0.42.8": 74
+        },
+        "ai_credits": {
+          "v0.42.6": 5.17,
+          "v0.42.8": 5.29
+        },
+        "score": {
+          "v0.42.6": 0.575,
+          "v0.42.8": 0.675
+        }
+      },
+      "foundry-skill": {
+        "passed": {
+          "v0.42.6": "0/2",
+          "v0.42.8": "0/2"
+        },
+        "duration_s": {
+          "v0.42.6": 78,
+          "v0.42.8": 66
+        },
+        "ai_credits": {
+          "v0.42.6": 17.79,
+          "v0.42.8": 15.16
+        },
+        "score": {
+          "v0.42.6": 0.5,
+          "v0.42.8": 0.5
+        }
+      },
+      "fixture-and-worktree-demo": {
+        "passed": {
+          "v0.42.6": "0/1",
+          "v0.42.8": "0/1"
+        },
+        "duration_s": {
+          "v0.42.6": 57,
+          "v0.42.8": 68
+        },
+        "ai_credits": {
+          "v0.42.6": 0,
+          "v0.42.8": 0
+        },
+        "score": {
+          "v0.42.6": 0,
+          "v0.42.8": 0
+        }
+      }
     },
-    "timing_reruns": {
-      "note": "The slower first-run durations for the two capture-failure suites were not reproducible: two alternating reruns per version gave azd-grpc-contracts 59s/50s (v0.42.6) vs 48s/48s (v0.42.5) and fixture-and-worktree-demo 23s/23s vs 24s/24s. No performance regression filed."
-    },
-    "reruns_v0_42_6": {
-      "azd-deploy/environment-create-staging": "passed (primary-run failure was model variance)",
-      "azd-deploy/lifecycle-teardown": "failed again: answer omitted azd down --purge, which the judge rubric requires; the v0.42.5 answer included it. Model behavior.",
-      "foundry-authoring/migrate-legacy-agent-definition": "errored again with redacted_required (azure_openai_key rule), issue 1167"
-    }
+    "note": "Credits and durations are higher than the v0.42.6 dogfood run because that run used one trial per task; both versions here use identical settings. Concurrent execution inflates wall-clock for both."
   },
   "adopted": [
-    "No new Waza capabilities adopted: agent_directories (copilot-sdk custom agents) and evidence_context.truncate_tool_results (oversized tool results in evidence bundles) do not address any current suite failure; no suite uses custom agents or exceeds the evidence bundle limit."
+    "No new Waza capabilities adopted: the v0.42.8 configurable task workspace root (#1278) changes where task workspaces are created but does not address the workspace capture limit or credential scope; no suite needs a custom root."
   ],
-  "verified_fixes": [],
+  "verified_fixes": [
+    "#1421 and #1422 (release pipeline) closed; v0.42.7 and v0.42.8 shipped with platform assets and a matching azd extension release."
+  ],
   "findings": [
     {
-      "issue": "https://github.com/microsoft/waza/issues/1421",
-      "status": "new: Release Extension job installs the latest Extensions Kit (0.15.0) but requires exactly 0.14.0, so no azd extension release exists for v0.42.6",
-      "observed_in": ["release workflow run 50171437477"]
-    },
-    {
-      "issue": "https://github.com/microsoft/waza/issues/1422",
-      "status": "new: legacy Squad Release workflow published v0.42.6 as latest with only an unsuffixed waza binary about 45 minutes before platform assets existed; stray assets remain",
-      "observed_in": ["squad release run 50171351326"]
+      "issue": "https://github.com/microsoft/waza/issues/1257",
+      "status": "still reproduces on v0.42.8 and v0.42.6 with identical errors; commented with v0.42.8 evidence",
+      "observed_in": [
+        "azd-grpc-contracts (3 tasks)",
+        "fixture-and-worktree-demo/fixture-notes-summary"
+      ]
     },
     {
       "issue": "https://github.com/microsoft/waza/issues/1167",
-      "status": "still reproduces on v0.42.6 (2 tasks, plus the migrate rerun); no new comment (no new information)",
-      "observed_in": ["foundry-authoring/migrate-legacy-agent-definition", "foundry-cli/discover-command-surface"]
-    },
-    {
-      "issue": "https://github.com/microsoft/waza/issues/1257",
-      "status": "still reproduces on v0.42.6 and v0.42.5 with identical errors; no new comment (no new information)",
-      "observed_in": ["azd-grpc-contracts (3 tasks)", "fixture-and-worktree-demo/fixture-notes-summary"]
+      "status": "intermittent: hit both foundry-authoring tasks on the v0.42.6 baseline (redacted_required judge evidence) but neither on v0.42.8 in this run; no release change addresses it, so not treated as fixed; issue is blocked upstream, no comment",
+      "observed_in": [
+        "foundry-authoring (v0.42.6 only)"
+      ]
     }
   ],
   "non_waza_results": [
-    "[underlying azd behavior] azd-deploy/lifecycle-teardown failed on v0.42.6 in the primary run and a rerun: the answer recommended azd down without --purge; the judge rubric requires a full-cleanup flag. Passed on v0.42.5 where the answer included --purge. Model behavior; report only.",
-    "[underlying azd behavior] azd-deploy/environment-create-staging failed on the v0.42.6 primary run and passed on rerun; model variance; report only.",
-    "[underlying azd behavior] foundry-authoring/incremental-second-agent failed the debug logging program check on both versions; report only.",
-    "[underlying azd behavior] foundry-cli/diagnose-broken-project failed on both versions (doctor command not run); report only.",
+    "[underlying azd behavior] azd-deploy/environment-create-staging and lifecycle-teardown failed rubric checks on both versions; model behavior; report only.",
+    "[underlying azd behavior] azd-qna/troubleshoot-config-error did not identify azure.yaml as the YAML error source on both versions; report only.",
+    "[underlying azd behavior] foundry-authoring/incremental-second-agent failed the debug logging program check on v0.42.8; report only.",
+    "[underlying azd behavior] foundry-cli tasks failed (help not requested; doctor command not run) on both versions; report only.",
     "[underlying azd behavior] foundry-skill/rule-user-agent-inline failed the user-agent check and judge on both versions; report only.",
     "[environment] foundry-skill/route-optimize-instructions failed reads the observe sub-skill on both versions: POSIX-only path assertion on a Windows host; report only."
   ],
   "limitations_not_filed_as_bugs": [
     "Independent evidence judges require an explicit supported authentication environment variable or custom provider rather than the actor CLI's cached login.",
     "Native task pass/fail is stricter than the original suite thresholds, which are kept as a separate compatibility report.",
-    "One trial per task: single-task differences between versions are within model variance."
+    "Concurrent version runs: duration deltas are indicative only."
   ]
 }
