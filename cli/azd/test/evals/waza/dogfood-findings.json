@@ -1,202 +1,98 @@
 {
-  "date": "2026-12-10",
-  "waza_release": "v0.42.5",
-  "baseline_release": "v0.42.4",
-  "azure_dev_source": "21df6af54 (eval sources identical to upstream main)",
+  "date": "2026-12-17",
+  "waza_release": "v0.42.6",
+  "baseline_release": "v0.42.5",
+  "azure_dev_source": "4ef6406ba (eval sources identical to upstream main)",
   "platform": "Windows amd64",
+  "binary_verification": "waza-windows-amd64.exe SHA-256 1bdc0b13c0993c3cb1d955a6316c9e287ba06a4362849d932e98b822885838b5 matches the .sha256 sidecar and checksums.txt; gh attestation verify passed.",
   "publication": "Sanitized reports published by the dogfood automation; raw evaluation evidence remains local.",
   "published_reports": [
-    "https://github.com/microsoft/waza/issues/1167#issuecomment-7603824260"
+    "https://github.com/microsoft/waza/issues/1421",
+    "https://github.com/microsoft/waza/issues/1422"
   ],
   "primary_run": {
     "scope": "Seven core suites, one trial per task, isolated actor COPILOT_HOME; experiment matrices not run.",
     "directories": {
-      "v0.42.5": "results/iso-v0.42.5",
-      "v0.42.4": "results/iso-v0.42.4 (baseline worktree)",
-      "v0.42.5 reruns": "results/rerun-v0.42.5-*"
+      "v0.42.6": "results/iso-v0.42.6",
+      "v0.42.5": "results/iso-v0.42.5 (baseline worktree)",
+      "v0.42.6 reruns": "results/rerun-v0.42.6-*",
+      "timing reruns": "results/perf-0.42.6-{1,2} and results/perf-0.42.5-{1,2} (baseline worktree)"
     },
     "wall_clock_minutes": {
-      "v0.42.4": 5.96,
-      "v0.42.5": 4.68
+      "v0.42.5": 4.92,
+      "v0.42.6": 5.25
     },
     "totals": {
-      "v0.42.5": {
+      "v0.42.6": {
         "passed": "8/20",
-        "ai_credits": 38.14,
-        "input_tokens": 1288383,
-        "output_tokens": 11285
+        "errors": 6,
+        "ai_credits": 40.76,
+        "input_tokens": 1439979,
+        "output_tokens": 11540
       },
-      "v0.42.4": {
+      "v0.42.5": {
         "passed": "11/20",
-        "ai_credits": 35.91,
-        "input_tokens": 1427581,
-        "output_tokens": 12736
+        "errors": 5,
+        "ai_credits": 35.57,
+        "input_tokens": 1354053,
+        "output_tokens": 12295
       }
     },
     "suites": {
-      "azd-deploy": {
-        "passed": {
-          "v0.42.4": "8/8",
-          "v0.42.5": "7/8"
-        },
-        "duration_s": {
-          "v0.42.4": 65,
-          "v0.42.5": 62
-        },
-        "ai_credits": {
-          "v0.42.4": 11.87,
-          "v0.42.5": 12.94
-        }
-      },
-      "azd-grpc-contracts": {
-        "passed": {
-          "v0.42.4": "0/3",
-          "v0.42.5": "0/3"
-        },
-        "duration_s": {
-          "v0.42.4": 53,
-          "v0.42.5": 53
-        },
-        "ai_credits": {
-          "v0.42.4": 0,
-          "v0.42.5": 0
-        }
-      },
-      "azd-qna": {
-        "passed": {
-          "v0.42.4": "2/2",
-          "v0.42.5": "1/2"
-        },
-        "duration_s": {
-          "v0.42.4": 28,
-          "v0.42.5": 18
-        },
-        "ai_credits": {
-          "v0.42.4": 4.2,
-          "v0.42.5": 5.23
-        }
-      },
-      "foundry-authoring": {
-        "passed": {
-          "v0.42.4": "0/2",
-          "v0.42.5": "0/2"
-        },
-        "duration_s": {
-          "v0.42.4": 106,
-          "v0.42.5": 47
-        },
-        "ai_credits": {
-          "v0.42.4": 6.78,
-          "v0.42.5": 5.98
-        }
-      },
-      "foundry-cli": {
-        "passed": {
-          "v0.42.4": "1/2",
-          "v0.42.5": "0/2"
-        },
-        "duration_s": {
-          "v0.42.4": 25,
-          "v0.42.5": 27
-        },
-        "ai_credits": {
-          "v0.42.4": 3.91,
-          "v0.42.5": 3.97
-        }
-      },
-      "foundry-skill": {
-        "passed": {
-          "v0.42.4": "0/2",
-          "v0.42.5": "0/2"
-        },
-        "duration_s": {
-          "v0.42.4": 36,
-          "v0.42.5": 37
-        },
-        "ai_credits": {
-          "v0.42.4": 9.15,
-          "v0.42.5": 10.02
-        }
-      },
-      "fixture-and-worktree-demo": {
-        "passed": {
-          "v0.42.4": "0/1",
-          "v0.42.5": "0/1"
-        },
-        "duration_s": {
-          "v0.42.4": 25,
-          "v0.42.5": 24
-        },
-        "ai_credits": {
-          "v0.42.4": 0,
-          "v0.42.5": 0
-        }
-      }
+      "azd-deploy": { "passed": { "v0.42.5": "8/8", "v0.42.6": "6/8" }, "duration_s": { "v0.42.5": 62, "v0.42.6": 63 }, "ai_credits": { "v0.42.5": 11.77, "v0.42.6": 13.64 } },
+      "azd-grpc-contracts": { "passed": { "v0.42.5": "0/3", "v0.42.6": "0/3" }, "duration_s": { "v0.42.5": 56, "v0.42.6": 74 }, "ai_credits": { "v0.42.5": 0, "v0.42.6": 0 } },
+      "azd-qna": { "passed": { "v0.42.5": "2/2", "v0.42.6": "2/2" }, "duration_s": { "v0.42.5": 21, "v0.42.6": 18 }, "ai_credits": { "v0.42.5": 3.75, "v0.42.6": 5.28 } },
+      "foundry-authoring": { "passed": { "v0.42.5": "1/2", "v0.42.6": "0/2" }, "duration_s": { "v0.42.5": 61, "v0.42.6": 57 }, "ai_credits": { "v0.42.5": 7.76, "v0.42.6": 7.48 } },
+      "foundry-cli": { "passed": { "v0.42.5": "0/2", "v0.42.6": "0/2" }, "duration_s": { "v0.42.5": 29, "v0.42.6": 29 }, "ai_credits": { "v0.42.5": 4.71, "v0.42.6": 3.58 } },
+      "foundry-skill": { "passed": { "v0.42.5": "0/2", "v0.42.6": "0/2" }, "duration_s": { "v0.42.5": 33, "v0.42.6": 33 }, "ai_credits": { "v0.42.5": 7.58, "v0.42.6": 10.77 } },
+      "fixture-and-worktree-demo": { "passed": { "v0.42.5": "0/1", "v0.42.6": "0/1" }, "duration_s": { "v0.42.5": 26, "v0.42.6": 41 }, "ai_credits": { "v0.42.5": 0, "v0.42.6": 0 } }
     },
-    "reruns_v0_42_5": {
-      "azd-deploy/environment-create-staging": "failed again (agent ran the env command but did not name it in its answer)",
-      "azd-qna/troubleshoot-config-error": "passed",
-      "foundry-cli/diagnose-broken-project": "passed"
+    "timing_reruns": {
+      "note": "The slower first-run durations for the two capture-failure suites were not reproducible: two alternating reruns per version gave azd-grpc-contracts 59s/50s (v0.42.6) vs 48s/48s (v0.42.5) and fixture-and-worktree-demo 23s/23s vs 24s/24s. No performance regression filed."
+    },
+    "reruns_v0_42_6": {
+      "azd-deploy/environment-create-staging": "passed (primary-run failure was model variance)",
+      "azd-deploy/lifecycle-teardown": "failed again: answer omitted azd down --purge, which the judge rubric requires; the v0.42.5 answer included it. Model behavior.",
+      "foundry-authoring/migrate-legacy-agent-definition": "errored again with redacted_required (azure_openai_key rule), issue 1167"
     }
   },
   "adopted": [
-    "No new Waza capabilities to adopt: v0.42.5 only changes waza check validation of the optional compatibility field (#1252); no azd skill declares compatibility."
+    "No new Waza capabilities adopted: agent_directories (copilot-sdk custom agents) and evidence_context.truncate_tool_results (oversized tool results in evidence bundles) do not address any current suite failure; no suite uses custom agents or exceeds the evidence bundle limit."
   ],
-  "verified_fixes": [
-    {
-      "issue": "https://github.com/microsoft/waza/issues/1252",
-      "status": "fixed in v0.42.5: a valid compatibility string now passes waza check; empty, null, number, list and 501-character values are rejected with 1-500 string messages (v0.42.4 wrongly required a map for every case)."
-    }
-  ],
+  "verified_fixes": [],
   "findings": [
     {
+      "issue": "https://github.com/microsoft/waza/issues/1421",
+      "status": "new: Release Extension job installs the latest Extensions Kit (0.15.0) but requires exactly 0.14.0, so no azd extension release exists for v0.42.6",
+      "observed_in": ["release workflow run 50171437477"]
+    },
+    {
+      "issue": "https://github.com/microsoft/waza/issues/1422",
+      "status": "new: legacy Squad Release workflow published v0.42.6 as latest with only an unsuffixed waza binary about 45 minutes before platform assets existed; stray assets remain",
+      "observed_in": ["squad release run 50171351326"]
+    },
+    {
       "issue": "https://github.com/microsoft/waza/issues/1167",
-      "status": "still reproduces on v0.42.5 and v0.42.4; now hits two tasks in the same run on both versions",
-      "observed_in": [
-        "foundry-authoring/migrate-legacy-agent-definition",
-        "foundry-cli/discover-command-surface"
-      ]
+      "status": "still reproduces on v0.42.6 (2 tasks, plus the migrate rerun); no new comment (no new information)",
+      "observed_in": ["foundry-authoring/migrate-legacy-agent-definition", "foundry-cli/discover-command-surface"]
     },
     {
       "issue": "https://github.com/microsoft/waza/issues/1257",
-      "status": "still reproduces on v0.42.5 with no behavior change versus v0.42.4; no new comment (no new information)",
-      "observed_in": [
-        "azd-grpc-contracts (3 tasks)",
-        "fixture-and-worktree-demo/fixture-notes-summary"
-      ]
-    }
-  ],
-  "previous_release_findings": [
-    {
-      "issue": "https://github.com/microsoft/waza/issues/1167",
-      "status": "still reproduces on v0.42.4; explains the one-task pass-rate difference versus v0.42.3 (affected task varies per run)",
-      "observed_in": [
-        "v0.42.4: foundry-authoring/migrate-legacy-agent-definition",
-        "v0.42.3: foundry-cli/discover-command-surface"
-      ]
-    },
-    {
-      "issue": "https://github.com/microsoft/waza/issues/1257",
-      "status": "still reproduces on v0.42.4; precheck fails fast with 0 credits",
-      "observed_in": [
-        "azd-grpc-contracts (3 tasks)",
-        "fixture-and-worktree-demo/fixture-notes-summary"
-      ]
+      "status": "still reproduces on v0.42.6 and v0.42.5 with identical errors; no new comment (no new information)",
+      "observed_in": ["azd-grpc-contracts (3 tasks)", "fixture-and-worktree-demo/fixture-notes-summary"]
     }
   ],
   "non_waza_results": [
-    "[underlying azd behavior] azd-deploy/environment-create-staging failed on v0.42.5 in the primary run and a rerun: the answer omitted the literal azd env new command (first run answered generically; rerun executed the command but did not name it). Passed on v0.42.4. Skill loaded in both; model behavior; report only.",
-    "[underlying azd behavior] azd-qna/troubleshoot-config-error failed on v0.42.5 primary run (agent asked for the file instead of diagnosing); passed on rerun; model variance; report only.",
-    "[underlying azd behavior] foundry-cli/diagnose-broken-project failed on v0.42.5 primary run (doctor command not run); passed on rerun; model variance; report only.",
+    "[underlying azd behavior] azd-deploy/lifecycle-teardown failed on v0.42.6 in the primary run and a rerun: the answer recommended azd down without --purge; the judge rubric requires a full-cleanup flag. Passed on v0.42.5 where the answer included --purge. Model behavior; report only.",
+    "[underlying azd behavior] azd-deploy/environment-create-staging failed on the v0.42.6 primary run and passed on rerun; model variance; report only.",
     "[underlying azd behavior] foundry-authoring/incremental-second-agent failed the debug logging program check on both versions; report only.",
+    "[underlying azd behavior] foundry-cli/diagnose-broken-project failed on both versions (doctor command not run); report only.",
     "[underlying azd behavior] foundry-skill/rule-user-agent-inline failed the user-agent check and judge on both versions; report only.",
     "[environment] foundry-skill/route-optimize-instructions failed reads the observe sub-skill on both versions: POSIX-only path assertion on a Windows host; report only."
   ],
   "limitations_not_filed_as_bugs": [
-    "Selected-file independent judge capture is explicitly unsupported on Windows in this release.",
     "Independent evidence judges require an explicit supported authentication environment variable or custom provider rather than the actor CLI's cached login.",
     "Native task pass/fail is stricter than the original suite thresholds, which are kept as a separate compatibility report.",
-    "The source gpt-5.6-terra model is unavailable in the live catalog; the local run explicitly aliases it to gpt-6.1-terra.",
-    "The HTTP dashboard started after the first result continued to expose only that one run while twelve result files existed on disk; restart it after external CLI runs finish before capturing the final overview."
+    "One trial per task: single-task differences between versions are within model variance."
   ]
 }
