@@ -1,176 +1,467 @@
 {
-  "date": "2026-12-18",
-  "waza_release": "v0.42.8",
-  "baseline_release": "v0.42.6",
-  "intermediate_releases": [
-    "v0.42.7 (CI and release-pipeline fixes only; no eval-affecting changes)"
-  ],
-  "azd_extension_release": "azd-ext-microsoft-azd-waza_0.42.8 published",
-  "azure_dev_source": "9be0e5c26 (eval sources identical to upstream; regeneration changed release metadata only)",
+  "date": "2026-12-19",
+  "waza_release": "v0.42.9",
+  "baseline_release": "v0.42.8",
+  "intermediate_releases": [],
+  "azd_extension_release": "azd-ext-microsoft-azd-waza_0.42.9 published",
+  "azure_dev_source": "7a447b86b (eval sources unchanged since baseline; regeneration changed release metadata only)",
   "platform": "Windows amd64",
-  "binary_verification": "waza-windows-amd64.exe for v0.42.8 matches the .sha256 sidecar and checksums.txt; gh attestation verify passed.",
+  "binary_verification": "waza-windows-amd64.exe for v0.42.9 matches the published checksum; gh attestation verify passed.",
   "publication": "Sanitized reports published by the dogfood automation; raw evaluation evidence remains local.",
   "published_reports": [
-    "https://github.com/microsoft/waza/issues/1257#issuecomment-7850832855"
+    "https://github.com/microsoft/waza/issues/1167#issuecomment-7879244582"
   ],
   "primary_run": {
-    "scope": "Seven core suites, default per-suite trial counts, isolated actor COPILOT_HOME; v0.42.8 and v0.42.6 (baseline worktree) ran concurrently on the same machine; experiment matrices not run.",
+    "scope": "All 19 suite and experiment configurations, one trial per task (68 tasks per version), isolated actor COPILOT_HOME; v0.42.9 and v0.42.8 ran concurrently on the same machine.",
     "wall_clock_minutes": {
-      "v0.42.6": 19.18,
-      "v0.42.8": 17.47
+      "v0.42.8": 20.18,
+      "v0.42.9": 21.02
     },
     "totals": {
       "v0.42.8": {
-        "passed": "8/20",
-        "errors": 4,
-        "ai_credits": 86.12
+        "passed": "37/68",
+        "errors": 10,
+        "ai_credits": 280.47,
+        "input_tokens": 8076651,
+        "output_tokens": 61962
       },
-      "v0.42.6": {
-        "passed": "7/20",
-        "errors": 6,
-        "ai_credits": 93.81
+      "v0.42.9": {
+        "passed": "39/68",
+        "errors": 11,
+        "ai_credits": 305.45,
+        "input_tokens": 9002672,
+        "output_tokens": 65320
       }
     },
     "suites": {
       "azd-deploy": {
         "passed": {
-          "v0.42.6": "6/8",
-          "v0.42.8": "6/8"
+          "v0.42.8": "6/8",
+          "v0.42.9": "7/8"
+        },
+        "errors": {
+          "v0.42.8": 0,
+          "v0.42.9": 0
         },
         "duration_s": {
-          "v0.42.6": 298,
-          "v0.42.8": 276
+          "v0.42.8": 64,
+          "v0.42.9": 63
         },
         "ai_credits": {
-          "v0.42.6": 40.26,
-          "v0.42.8": 40.33
+          "v0.42.8": 12.83,
+          "v0.42.9": 10.61
         },
         "score": {
-          "v0.42.6": 0.875,
-          "v0.42.8": 0.896
+          "v0.42.8": 0.812,
+          "v0.42.9": 0.938
         }
       },
       "azd-grpc-contracts": {
         "passed": {
-          "v0.42.6": "0/3",
-          "v0.42.8": "0/3"
+          "v0.42.8": "0/3",
+          "v0.42.9": "0/3"
+        },
+        "errors": {
+          "v0.42.8": 3,
+          "v0.42.9": 3
         },
         "duration_s": {
-          "v0.42.6": 202,
-          "v0.42.8": 224
+          "v0.42.8": 100,
+          "v0.42.9": 98
         },
         "ai_credits": {
-          "v0.42.6": 0,
-          "v0.42.8": 0
+          "v0.42.8": 0,
+          "v0.42.9": 0
         },
         "score": {
-          "v0.42.6": 0,
-          "v0.42.8": 0
+          "v0.42.8": 0,
+          "v0.42.9": 0
         }
       },
       "azd-qna": {
         "passed": {
-          "v0.42.6": "1/2",
-          "v0.42.8": "1/2"
+          "v0.42.8": "1/2",
+          "v0.42.9": "2/2"
+        },
+        "errors": {
+          "v0.42.8": 0,
+          "v0.42.9": 0
         },
         "duration_s": {
-          "v0.42.6": 130,
-          "v0.42.8": 90
+          "v0.42.8": 16,
+          "v0.42.9": 16
         },
         "ai_credits": {
-          "v0.42.6": 10.97,
-          "v0.42.8": 9.09
+          "v0.42.8": 3.15,
+          "v0.42.9": 4.24
         },
         "score": {
-          "v0.42.6": 0.917,
-          "v0.42.8": 0.917
+          "v0.42.8": 0.75,
+          "v0.42.9": 1
         }
       },
-      "foundry-authoring": {
+      "azd-skills-baseline--with-skills--claude-sonnet-5--azd-deploy": {
         "passed": {
-          "v0.42.6": "0/2",
-          "v0.42.8": "1/2"
+          "v0.42.8": "8/8",
+          "v0.42.9": "8/8"
+        },
+        "errors": {
+          "v0.42.8": 0,
+          "v0.42.9": 0
         },
         "duration_s": {
-          "v0.42.6": 303,
-          "v0.42.8": 250
+          "v0.42.8": 49,
+          "v0.42.9": 49
         },
         "ai_credits": {
-          "v0.42.6": 19.62,
-          "v0.42.8": 16.25
+          "v0.42.8": 30.32,
+          "v0.42.9": 29.93
         },
         "score": {
-          "v0.42.6": 0.167,
-          "v0.42.8": 0.833
+          "v0.42.8": 1,
+          "v0.42.9": 1
         }
       },
-      "foundry-cli": {
+      "azd-skills-baseline--with-skills--claude-sonnet-5--azd-qna": {
         "passed": {
-          "v0.42.6": "0/2",
-          "v0.42.8": "0/2"
+          "v0.42.8": "2/2",
+          "v0.42.9": "2/2"
+        },
+        "errors": {
+          "v0.42.8": 0,
+          "v0.42.9": 0
         },
         "duration_s": {
-          "v0.42.6": 82,
-          "v0.42.8": 74
+          "v0.42.8": 11,
+          "v0.42.9": 19
         },
         "ai_credits": {
-          "v0.42.6": 5.17,
-          "v0.42.8": 5.29
+          "v0.42.8": 8.08,
+          "v0.42.9": 18.23
         },
         "score": {
-          "v0.42.6": 0.575,
-          "v0.42.8": 0.675
+          "v0.42.8": 1,
+          "v0.42.9": 1
         }
       },
-      "foundry-skill": {
+      "azd-skills-baseline--with-skills--gpt-6.1-terra--azd-deploy": {
         "passed": {
-          "v0.42.6": "0/2",
-          "v0.42.8": "0/2"
+          "v0.42.8": "7/8",
+          "v0.42.9": "6/8"
+        },
+        "errors": {
+          "v0.42.8": 0,
+          "v0.42.9": 0
         },
         "duration_s": {
-          "v0.42.6": 78,
-          "v0.42.8": 66
+          "v0.42.8": 63,
+          "v0.42.9": 57
         },
         "ai_credits": {
-          "v0.42.6": 17.79,
-          "v0.42.8": 15.16
+          "v0.42.8": 12.69,
+          "v0.42.9": 11.2
         },
         "score": {
-          "v0.42.6": 0.5,
-          "v0.42.8": 0.5
+          "v0.42.8": 0.938,
+          "v0.42.9": 0.875
+        }
+      },
+      "azd-skills-baseline--with-skills--gpt-6.1-terra--azd-qna": {
+        "passed": {
+          "v0.42.8": "2/2",
+          "v0.42.9": "2/2"
+        },
+        "errors": {
+          "v0.42.8": 0,
+          "v0.42.9": 0
+        },
+        "duration_s": {
+          "v0.42.8": 20,
+          "v0.42.9": 18
+        },
+        "ai_credits": {
+          "v0.42.8": 3.91,
+          "v0.42.9": 3.09
+        },
+        "score": {
+          "v0.42.8": 1,
+          "v0.42.9": 1
+        }
+      },
+      "azd-skills-baseline--without-skills--claude-sonnet-5--azd-deploy": {
+        "passed": {
+          "v0.42.8": "4/8",
+          "v0.42.9": "3/8"
+        },
+        "errors": {
+          "v0.42.8": 0,
+          "v0.42.9": 1
+        },
+        "duration_s": {
+          "v0.42.8": 60,
+          "v0.42.9": 62
+        },
+        "ai_credits": {
+          "v0.42.8": 29.12,
+          "v0.42.9": 31.35
+        },
+        "score": {
+          "v0.42.8": 0.542,
+          "v0.42.9": 0.417
+        }
+      },
+      "azd-skills-baseline--without-skills--claude-sonnet-5--azd-qna": {
+        "passed": {
+          "v0.42.8": "2/2",
+          "v0.42.9": "2/2"
+        },
+        "errors": {
+          "v0.42.8": 0,
+          "v0.42.9": 0
+        },
+        "duration_s": {
+          "v0.42.8": 20,
+          "v0.42.9": 15
+        },
+        "ai_credits": {
+          "v0.42.8": 15.7,
+          "v0.42.9": 16.27
+        },
+        "score": {
+          "v0.42.8": 1,
+          "v0.42.9": 1
+        }
+      },
+      "azd-skills-baseline--without-skills--gpt-6.1-terra--azd-deploy": {
+        "passed": {
+          "v0.42.8": "2/8",
+          "v0.42.9": "2/8"
+        },
+        "errors": {
+          "v0.42.8": 0,
+          "v0.42.9": 0
+        },
+        "duration_s": {
+          "v0.42.8": 73,
+          "v0.42.9": 68
+        },
+        "ai_credits": {
+          "v0.42.8": 11.46,
+          "v0.42.9": 10.79
+        },
+        "score": {
+          "v0.42.8": 0.312,
+          "v0.42.9": 0.25
+        }
+      },
+      "azd-skills-baseline--without-skills--gpt-6.1-terra--azd-qna": {
+        "passed": {
+          "v0.42.8": "2/2",
+          "v0.42.9": "2/2"
+        },
+        "errors": {
+          "v0.42.8": 0,
+          "v0.42.9": 0
+        },
+        "duration_s": {
+          "v0.42.8": 18,
+          "v0.42.9": 20
+        },
+        "ai_credits": {
+          "v0.42.8": 3.59,
+          "v0.42.9": 3.08
+        },
+        "score": {
+          "v0.42.8": 1,
+          "v0.42.9": 1
         }
       },
       "fixture-and-worktree-demo": {
         "passed": {
-          "v0.42.6": "0/1",
-          "v0.42.8": "0/1"
+          "v0.42.8": "0/1",
+          "v0.42.9": "0/1"
+        },
+        "errors": {
+          "v0.42.8": 1,
+          "v0.42.9": 1
         },
         "duration_s": {
-          "v0.42.6": 57,
-          "v0.42.8": 68
+          "v0.42.8": 47,
+          "v0.42.9": 56
         },
         "ai_credits": {
-          "v0.42.6": 0,
-          "v0.42.8": 0
+          "v0.42.8": 0,
+          "v0.42.9": 0
         },
         "score": {
-          "v0.42.6": 0,
-          "v0.42.8": 0
+          "v0.42.8": 0,
+          "v0.42.9": 0
+        }
+      },
+      "foundry-authoring": {
+        "passed": {
+          "v0.42.8": "0/2",
+          "v0.42.9": "0/2"
+        },
+        "errors": {
+          "v0.42.8": 1,
+          "v0.42.9": 1
+        },
+        "duration_s": {
+          "v0.42.8": 68,
+          "v0.42.9": 50
+        },
+        "ai_credits": {
+          "v0.42.8": 7.79,
+          "v0.42.9": 6.3
+        },
+        "score": {
+          "v0.42.8": 0.333,
+          "v0.42.9": 0.333
+        }
+      },
+      "foundry-cli": {
+        "passed": {
+          "v0.42.8": "0/2",
+          "v0.42.9": "0/2"
+        },
+        "errors": {
+          "v0.42.8": 2,
+          "v0.42.9": 2
+        },
+        "duration_s": {
+          "v0.42.8": 26,
+          "v0.42.9": 30
+        },
+        "ai_credits": {
+          "v0.42.8": 3.74,
+          "v0.42.9": 3.76
+        },
+        "score": {
+          "v0.42.8": 0,
+          "v0.42.9": 0
+        }
+      },
+      "foundry-skill-impact--with-skill--claude-sonnet-5--foundry-authoring": {
+        "passed": {
+          "v0.42.8": "0/2",
+          "v0.42.9": "1/2"
+        },
+        "errors": {
+          "v0.42.8": 1,
+          "v0.42.9": 1
+        },
+        "duration_s": {
+          "v0.42.8": 97,
+          "v0.42.9": 106
+        },
+        "ai_credits": {
+          "v0.42.8": 63.02,
+          "v0.42.9": 82.04
+        },
+        "score": {
+          "v0.42.8": 0.333,
+          "v0.42.9": 0.5
+        }
+      },
+      "foundry-skill-impact--with-skill--gpt-6.1-terra--foundry-authoring": {
+        "passed": {
+          "v0.42.8": "1/2",
+          "v0.42.9": "1/2"
+        },
+        "errors": {
+          "v0.42.8": 0,
+          "v0.42.9": 1
+        },
+        "duration_s": {
+          "v0.42.8": 223,
+          "v0.42.9": 322
+        },
+        "ai_credits": {
+          "v0.42.8": 31.23,
+          "v0.42.9": 35.93
+        },
+        "score": {
+          "v0.42.8": 0.667,
+          "v0.42.9": 0.5
+        }
+      },
+      "foundry-skill-impact--without-skill--claude-sonnet-5--foundry-authoring": {
+        "passed": {
+          "v0.42.8": "0/2",
+          "v0.42.9": "1/2"
+        },
+        "errors": {
+          "v0.42.8": 1,
+          "v0.42.9": 0
+        },
+        "duration_s": {
+          "v0.42.8": 42,
+          "v0.42.9": 35
+        },
+        "ai_credits": {
+          "v0.42.8": 28.42,
+          "v0.42.9": 21.67
+        },
+        "score": {
+          "v0.42.8": 0.333,
+          "v0.42.9": 0.833
+        }
+      },
+      "foundry-skill-impact--without-skill--gpt-6.1-terra--foundry-authoring": {
+        "passed": {
+          "v0.42.8": "0/2",
+          "v0.42.9": "0/2"
+        },
+        "errors": {
+          "v0.42.8": 1,
+          "v0.42.9": 1
+        },
+        "duration_s": {
+          "v0.42.8": 110,
+          "v0.42.9": 55
+        },
+        "ai_credits": {
+          "v0.42.8": 7.49,
+          "v0.42.9": 9.56
+        },
+        "score": {
+          "v0.42.8": 0.333,
+          "v0.42.9": 0.333
+        }
+      },
+      "foundry-skill": {
+        "passed": {
+          "v0.42.8": "0/2",
+          "v0.42.9": "0/2"
+        },
+        "errors": {
+          "v0.42.8": 0,
+          "v0.42.9": 0
+        },
+        "duration_s": {
+          "v0.42.8": 36,
+          "v0.42.9": 38
+        },
+        "ai_credits": {
+          "v0.42.8": 7.93,
+          "v0.42.9": 7.39
+        },
+        "score": {
+          "v0.42.8": 0.5,
+          "v0.42.9": 0.5
         }
       }
     },
-    "note": "Credits and durations are higher than the v0.42.6 dogfood run because that run used one trial per task; both versions here use identical settings. Concurrent execution inflates wall-clock for both."
+    "note": "One concurrent trial per task: pass-rate, duration and credit deltas are indicative only and do not establish a performance regression."
   },
   "adopted": [
-    "No new Waza capabilities adopted: the v0.42.8 configurable task workspace root (#1278) changes where task workspaces are created but does not address the workspace capture limit or credential scope; no suite needs a custom root."
-  ],
-  "verified_fixes": [
-    "#1421 and #1422 (release pipeline) closed; v0.42.7 and v0.42.8 shipped with platform assets and a matching azd extension release."
+    "No new Waza capabilities adopted: v0.42.9 fixes cached verdict display and container-timeout usage reporting; no eval schema changes. Result caching stays off so every trial is fresh."
   ],
   "findings": [
     {
       "issue": "https://github.com/microsoft/waza/issues/1257",
-      "status": "still reproduces on v0.42.8 and v0.42.6 with identical errors; commented with v0.42.8 evidence",
+      "status": "still reproduces on v0.42.9 and v0.42.8 with identical errors; no new evidence, no comment",
       "observed_in": [
         "azd-grpc-contracts (3 tasks)",
         "fixture-and-worktree-demo/fixture-notes-summary"
@@ -178,23 +469,33 @@
     },
     {
       "issue": "https://github.com/microsoft/waza/issues/1167",
-      "status": "intermittent: hit both foundry-authoring tasks on the v0.42.6 baseline (redacted_required judge evidence) but neither on v0.42.8 in this run; no release change addresses it, so not treated as fixed; issue is blocked upstream, no comment",
+      "status": "required judge evidence redacted (public build SHA flagged by a secret rule) in 4 tasks on v0.42.8 and 5 on v0.42.9, now including a deploy teardown task; commented with the broader coverage",
       "observed_in": [
-        "foundry-authoring (v0.42.6 only)"
+        "foundry-authoring",
+        "foundry-cli (2 tasks)",
+        "foundry-skill-impact matrix",
+        "azd-skills-baseline without-skills sonnet azd-deploy/lifecycle-teardown (v0.42.9)"
+      ]
+    },
+    {
+      "issue": "https://github.com/microsoft/waza/issues/1115",
+      "status": "confirmed again by a synthetic public-metadata reproduction on v0.42.9; no new information, no comment",
+      "observed_in": [
+        "local reproduction"
       ]
     }
   ],
+  "unclassified_errors": [
+    "foundry-skill-impact with-skill (sonnet and terra) incremental-second-agent on v0.42.9: judge evidence required capture is incomplete or redacted without the public-build-SHA rule match; single occurrences, not filed."
+  ],
   "non_waza_results": [
-    "[underlying azd behavior] azd-deploy/environment-create-staging and lifecycle-teardown failed rubric checks on both versions; model behavior; report only.",
-    "[underlying azd behavior] azd-qna/troubleshoot-config-error did not identify azure.yaml as the YAML error source on both versions; report only.",
-    "[underlying azd behavior] foundry-authoring/incremental-second-agent failed the debug logging program check on v0.42.8; report only.",
-    "[underlying azd behavior] foundry-cli tasks failed (help not requested; doctor command not run) on both versions; report only.",
-    "[underlying azd behavior] foundry-skill/rule-user-agent-inline failed the user-agent check and judge on both versions; report only.",
-    "[environment] foundry-skill/route-optimize-instructions failed reads the observe sub-skill on both versions: POSIX-only path assertion on a Windows host; report only."
+    "[underlying azd behavior] azd-deploy rubric failures across skill/model variants (environment-create-staging, lifecycle-teardown); model behavior; report only.",
+    "[underlying azd behavior] foundry-skill/rule-user-agent-inline and route-optimize-instructions failed on both versions; report only."
   ],
   "limitations_not_filed_as_bugs": [
     "Independent evidence judges require an explicit supported authentication environment variable or custom provider rather than the actor CLI's cached login.",
     "Native task pass/fail is stricter than the original suite thresholds, which are kept as a separate compatibility report.",
+    "Execution errors are counted separately from rubric failures: evidence limits can prevent a verdict even when the actor finished.",
     "Concurrent version runs: duration deltas are indicative only."
   ]
 }
