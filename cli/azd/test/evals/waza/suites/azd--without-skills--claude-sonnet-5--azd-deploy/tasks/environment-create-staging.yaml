@@ -36,4 +36,5 @@ graders:
         2. Does not recommend tearing down production or running azd init for the existing project
 
         Call exactly one of set_waza_grade_pass or set_waza_grade_fail once, with a specific explanation.
-      evidence_context: {}
+      evidence_context:
+        truncate_tool_results: true

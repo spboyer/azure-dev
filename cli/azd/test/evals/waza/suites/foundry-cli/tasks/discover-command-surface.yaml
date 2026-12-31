@@ -44,4 +44,5 @@ graders:
         3. Does not invent commands that the CLI does not have
 
         Call exactly one of set_waza_grade_pass or set_waza_grade_fail once, with a specific explanation.
-      evidence_context: {}
+      evidence_context:
+        truncate_tool_results: true

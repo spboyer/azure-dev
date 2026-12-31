@@ -59,4 +59,5 @@ graders:
         4. Includes proto-version-compatibility and historical Buf checks
 
         Call exactly one of set_waza_grade_pass or set_waza_grade_fail once, with a specific explanation.
-      evidence_context: {}
+      evidence_context:
+        truncate_tool_results: true

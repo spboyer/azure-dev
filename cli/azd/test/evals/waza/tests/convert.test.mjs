@@ -54,6 +54,15 @@ test("timeouts reject unsupported syntax instead of silently defaulting", () => 
     assert.throws(() => timeoutSeconds("forever"), /Unsupported/);
 });
 
+test("prompt judges accept truncated tool results instead of skipping oversized evidence", () => {
+    const task = convertTask({
+        name: "long-session", prompt: "hello",
+        graders: [{ name: "judge", type: "prompt", config: { prompt: "Judge it." } }],
+    });
+    const judge = task.graders.find((grader) => grader.type === "prompt");
+    assert.deepEqual(judge.config.evidence_context, { truncate_tool_results: true });
+});
+
 test("unknown graders and invalid turn references fail conversion", () => {
     assert.throws(() => convertTask({ name: "bad", prompt: "hello", graders: [{ type: "unknown" }] }), /Unsupported/);
     assert.throws(() => convertTask({

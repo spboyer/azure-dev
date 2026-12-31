@@ -42,7 +42,9 @@ export function convertGrader(grader, stimulus, files, environment) {
                     ...(stimulus.rubric ?? []).map((criterion, index) => `${index + 1}. ${criterion}`),
                     "Call exactly one of set_waza_grade_pass or set_waza_grade_fail once, with a specific explanation.",
                 ].filter(Boolean).join("\n\n"),
-                evidence_context: {},
+                // Long multi-turn sessions can exceed the judge evidence bundle
+                // limit; shortened tool results are marked incomplete for the judge.
+                evidence_context: { truncate_tool_results: true },
             },
         };
     }

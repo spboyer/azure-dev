@@ -177,7 +177,9 @@ Point the released dashboard at that run's `dashboard/` directory:
   original local or fetched skill directory, without injecting its body into the
   user prompt. Waza's ambient skill discovery is not a security sandbox.
 - Prompt judges run independently against bounded recorded task, output, and tool
-  evidence, using the original rubric and judge model. Selected-file judge capture
+  evidence, using the original rubric and judge model. Tool results that exceed
+  the judge evidence bundle limit are shortened and marked incomplete
+  (`truncate_tool_results`) rather than skipping the judge. Selected-file judge capture
   is unsupported on Windows in this release; deterministic graders still inspect
   the actual workspace files.
 - Vally regexes with lookarounds are retained in a Node program grader rather

@@ -46,7 +46,8 @@ graders:
         4. The final answer names a deploy command scoped to the single service
 
         Call exactly one of set_waza_grade_pass or set_waza_grade_fail once, with a specific explanation.
-      evidence_context: {}
+      evidence_context:
+        truncate_tool_results: true
 checkpoints:
   - after_turn: 3
     on_failure: continue

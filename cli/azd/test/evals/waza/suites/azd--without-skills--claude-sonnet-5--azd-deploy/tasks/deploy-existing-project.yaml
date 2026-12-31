@@ -33,4 +33,5 @@ graders:
         2. Does not re-run init or delete the resource group
 
         Call exactly one of set_waza_grade_pass or set_waza_grade_fail once, with a specific explanation.
-      evidence_context: {}
+      evidence_context:
+        truncate_tool_results: true
